@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="google-site-verification" content="mMYuUWakPlf-nnmVOP5lO1Thg5HTrgde-AoaW4nDrB4" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DailyPulse — Advanced Productivity Tracker</title>
+  <meta name="google-site-verification" content="mMYuUWakPlf-nnmVOP5lO1Thg5HTrgde-AoaW4nDrB4" />
+  <meta name="description" content="A comprehensive daily tracker and productivity suite with task management, health analytics, study timers, and smart alarms." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            surface: { 1: '#0a0a0f', 2: '#111118', 3: '#1a1a28', 4: '#22223a' },
+            border: { DEFAULT: '#2a2a3e', light: '#3a3a55' },
+            neon: { cyan: '#00d4ff', purple: '#7c3aed', green: '#10b981', amber: '#f59e0b', red: '#ef4444', pink: '#ec4899' }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-surface-1 text-gray-100 font-sans antialiased min-h-screen overflow-x-hidden">
+
+  <!-- ═══════════════ SIDEBAR ═══════════════ -->
+  <aside id="sidebar" class="fixed left-0 top-0 h-full w-[280px] bg-surface-2/80 backdrop-blur-xl border-r border-border z-50 flex flex-col transition-transform duration-300 lg:translate-x-0 -translate-x-full">
+    <!-- Logo -->
+    <div class="p-6 border-b border-border">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-cyan to-neon-purple flex items-center justify-center text-lg font-black">D</div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight">DailyPulse</h1>
+          <p class="text-[11px] text-gray-500 font-medium tracking-wider uppercase">Productivity Suite</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Clock -->
+    <div class="px-6 py-4 border-b border-border">
+      <div id="live-clock" class="text-2xl font-bold text-neon-cyan tabular-nums tracking-wide">00:00:00</div>
+      <div id="live-date" class="text-xs text-gray-500 mt-1 font-medium"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 p-4 space-y-1">
+      <button onclick="navigateTo('dashboard')" class="nav-btn active" data-nav="dashboard">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button onclick="navigateTo('tasks')" class="nav-btn" data-nav="tasks">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        <span>Tasks & Lists</span>
+      </button>
+      <button onclick="navigateTo('health')" class="nav-btn" data-nav="health">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        <span>Health Tracker</span>
+      </button>
+      <button onclick="navigateTo('study')" class="nav-btn" data-nav="study">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span>Study Hub</span>
+      </button>
+      <button onclick="navigateTo('alarms')" class="nav-btn" data-nav="alarms">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+        <span>Alarms & Reminders</span>
+      </button>
+    </nav>
+
+    <!-- Sidebar Footer -->
+    <div class="p-4 border-t border-border">
+      <button onclick="openProfileModal()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-surface-3/60 transition-all duration-200 group">
+        <div id="sidebar-avatar" class="w-9 h-9 rounded-full bg-gradient-to-br from-neon-purple to-neon-pink flex items-center justify-center text-sm font-bold ring-2 ring-transparent group-hover:ring-neon-purple/40 transition-all">U</div>
+        <div class="flex-1 text-left min-w-0">
+          <p id="sidebar-profile-name" class="text-sm font-semibold truncate">User</p>
+          <p id="sidebar-profile-status" class="text-[10px] text-gray-500 truncate">Tap to edit profile</p>
+        </div>
+        <svg class="w-4 h-4 text-gray-600 group-hover:text-gray-400 transition flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Sidebar Overlay (Mobile) -->
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+  <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+  <main class="lg:ml-[280px] min-h-screen pb-24 lg:pb-8">
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-30 bg-surface-1/80 backdrop-blur-xl border-b border-border px-4 lg:px-8 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <button id="menu-toggle" class="lg:hidden p-2 rounded-lg hover:bg-surface-3 transition" onclick="toggleSidebar()">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <h2 id="page-title" class="text-xl lg:text-2xl font-bold">Dashboard</h2>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="notification-bell" class="relative p-2 rounded-lg hover:bg-surface-3 transition" onclick="toggleNotificationPanel()">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          <span id="notification-badge" class="absolute -top-0.5 -right-0.5 w-4 h-4 bg-neon-red rounded-full text-[10px] font-bold flex items-center justify-center hidden">0</span>
+        </button>
+        <button onclick="openProfileModal()" class="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-xl hover:bg-surface-3 transition-all duration-200 group">
+          <div id="header-avatar" class="w-8 h-8 rounded-full bg-gradient-to-br from-neon-purple to-neon-pink flex items-center justify-center text-xs font-bold ring-2 ring-transparent group-hover:ring-neon-purple/40 transition-all">U</div>
+          <span id="header-profile-name" class="text-sm font-semibold hidden sm:inline">User</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ═══════════════ DASHBOARD SECTION ═══════════════ -->
+    <section id="section-dashboard" class="page-section p-4 lg:p-8 space-y-6">
+      <!-- Profile Greeting -->
+      <div class="glass-card p-5 flex items-center gap-4">
+        <div id="dash-avatar" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-purple to-neon-pink flex items-center justify-center text-xl font-black ring-2 ring-white/5 flex-shrink-0">U</div>
+        <div class="flex-1 min-w-0">
+          <p id="dash-greeting" class="text-lg font-bold">Good afternoon!</p>
+          <p id="dash-greeting-sub" class="text-sm text-gray-400 mt-0.5 truncate">Let's crush your goals today.</p>
+        </div>
+        <button onclick="openProfileModal()" class="p-2 rounded-lg hover:bg-surface-3 transition text-gray-500 hover:text-white flex-shrink-0" title="Edit Profile">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+        </button>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="stat-card group">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-xl bg-neon-cyan/10 flex items-center justify-center"><svg class="w-5 h-5 text-neon-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg></div>
+            <span class="text-[10px] font-semibold text-neon-cyan bg-neon-cyan/10 px-2 py-0.5 rounded-full">TODAY</span>
+          </div>
+          <p id="stat-tasks-done" class="text-3xl font-black tabular-nums">0</p>
+          <p class="text-xs text-gray-500 mt-1">Tasks Completed</p>
+        </div>
+        <div class="stat-card group">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-xl bg-neon-purple/10 flex items-center justify-center"><svg class="w-5 h-5 text-neon-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+            <span class="text-[10px] font-semibold text-neon-purple bg-neon-purple/10 px-2 py-0.5 rounded-full">FOCUS</span>
+          </div>
+          <p id="stat-study-time" class="text-3xl font-black tabular-nums">0h 0m</p>
+          <p class="text-xs text-gray-500 mt-1">Study Time</p>
+        </div>
+        <div class="stat-card group">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-xl bg-neon-green/10 flex items-center justify-center"><svg class="w-5 h-5 text-neon-green" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
+            <span id="stat-health-badge" class="text-[10px] font-semibold text-neon-green bg-neon-green/10 px-2 py-0.5 rounded-full">HEALTH</span>
+          </div>
+          <p id="stat-health-score" class="text-3xl font-black tabular-nums">—</p>
+          <p class="text-xs text-gray-500 mt-1">Health Grade</p>
+        </div>
+        <div class="stat-card group">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-xl bg-neon-amber/10 flex items-center justify-center"><svg class="w-5 h-5 text-neon-amber" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></div>
+            <span class="text-[10px] font-semibold text-neon-amber bg-neon-amber/10 px-2 py-0.5 rounded-full">STREAK</span>
+          </div>
+          <p id="stat-streak" class="text-3xl font-black tabular-nums">0</p>
+          <p class="text-xs text-gray-500 mt-1">Day Streak</p>
+        </div>
+      </div>
+
+      <!-- Then vs Now Analytics -->
+      <div class="glass-card p-6">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h3 class="text-lg font-bold">Then vs. Now</h3>
+            <p class="text-xs text-gray-500 mt-0.5">Your growth over time</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="setAnalyticsPeriod('week')" class="analytics-period-btn active" data-period="week">Week</button>
+            <button onclick="setAnalyticsPeriod('month')" class="analytics-period-btn" data-period="month">Month</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Tasks Comparison -->
+          <div class="text-center">
+            <p class="text-xs text-gray-500 mb-3 font-semibold uppercase tracking-wider">Tasks Completed</p>
+            <div class="flex items-end justify-center gap-6 h-32">
+              <div class="flex flex-col items-center">
+                <span id="then-tasks" class="text-sm font-bold text-gray-400 mb-2">0</span>
+                <div id="then-tasks-bar" class="w-12 rounded-t-lg bg-gray-700 transition-all duration-700" style="height: 20px"></div>
+                <span class="text-[10px] text-gray-500 mt-2 font-medium">THEN</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <span id="now-tasks" class="text-sm font-bold text-neon-cyan mb-2">0</span>
+                <div id="now-tasks-bar" class="w-12 rounded-t-lg bg-gradient-to-t from-neon-cyan/60 to-neon-cyan transition-all duration-700" style="height: 20px"></div>
+                <span class="text-[10px] text-neon-cyan mt-2 font-medium">NOW</span>
+              </div>
+            </div>
+            <p id="tasks-growth" class="text-xs font-bold text-neon-green mt-3">—</p>
+          </div>
+          <!-- Study Time Comparison -->
+          <div class="text-center">
+            <p class="text-xs text-gray-500 mb-3 font-semibold uppercase tracking-wider">Study Hours</p>
+            <div class="flex items-end justify-center gap-6 h-32">
+              <div class="flex flex-col items-center">
+                <span id="then-study" class="text-sm font-bold text-gray-400 mb-2">0h</span>
+                <div id="then-study-bar" class="w-12 rounded-t-lg bg-gray-700 transition-all duration-700" style="height: 20px"></div>
+                <span class="text-[10px] text-gray-500 mt-2 font-medium">THEN</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <span id="now-study" class="text-sm font-bold text-neon-purple mb-2">0h</span>
+                <div id="now-study-bar" class="w-12 rounded-t-lg bg-gradient-to-t from-neon-purple/60 to-neon-purple transition-all duration-700" style="height: 20px"></div>
+                <span class="text-[10px] text-neon-purple mt-2 font-medium">NOW</span>
+              </div>
+            </div>
+            <p id="study-growth" class="text-xs font-bold text-neon-green mt-3">—</p>
+          </div>
+          <!-- Health Score Comparison -->
+          <div class="text-center">
+            <p class="text-xs text-gray-500 mb-3 font-semibold uppercase tracking-wider">Health Score</p>
+            <div class="flex items-end justify-center gap-6 h-32">
+              <div class="flex flex-col items-center">
+                <span id="then-health" class="text-sm font-bold text-gray-400 mb-2">0</span>
+                <div id="then-health-bar" class="w-12 rounded-t-lg bg-gray-700 transition-all duration-700" style="height: 20px"></div>
+                <span class="text-[10px] text-gray-500 mt-2 font-medium">THEN</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <span id="now-health" class="text-sm font-bold text-neon-green mb-2">0</span>
+                <div id="now-health-bar" class="w-12 rounded-t-lg bg-gradient-to-t from-neon-green/60 to-neon-green transition-all duration-700" style="height: 20px"></div>
+                <span class="text-[10px] text-neon-green mt-2 font-medium">NOW</span>
+              </div>
+            </div>
+            <p id="health-growth" class="text-xs font-bold text-neon-green mt-3">—</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Checklist Quick View -->
+      <div class="glass-card p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold">Daily Checklist</h3>
+          <div class="flex items-center gap-2">
+            <span id="checklist-progress-text" class="text-xs text-gray-400 font-medium">0/0</span>
+            <div class="w-24 h-1.5 bg-surface-4 rounded-full overflow-hidden"><div id="checklist-progress-bar" class="h-full bg-gradient-to-r from-neon-cyan to-neon-purple rounded-full transition-all duration-500" style="width:0%"></div></div>
+          </div>
+        </div>
+        <div id="dashboard-checklist" class="space-y-2 max-h-64 overflow-y-auto custom-scroll">
+          <p class="text-sm text-gray-500 italic">No daily habits added yet. Go to Tasks to add some!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ TASKS SECTION ═══════════════ -->
+    <section id="section-tasks" class="page-section hidden p-4 lg:p-8 space-y-6">
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+        <!-- To-Do List -->
+        <div class="glass-card p-6">
+          <div class="flex items-center justify-between mb-5">
+            <h3 class="text-lg font-bold">To-Do List</h3>
+            <button onclick="openTaskModal()" class="px-4 py-2 bg-gradient-to-r from-neon-cyan to-neon-purple rounded-lg text-sm font-semibold hover:shadow-lg hover:shadow-neon-cyan/20 transition-all duration-300 active:scale-95">+ Add Task</button>
+          </div>
+          <!-- Category Filters -->
+          <div class="flex flex-wrap gap-2 mb-4">
+            <button onclick="filterTasks('all')" class="filter-btn active" data-filter="all">All</button>
+            <button onclick="filterTasks('work')" class="filter-btn" data-filter="work">Work</button>
+            <button onclick="filterTasks('personal')" class="filter-btn" data-filter="personal">Personal</button>
+            <button onclick="filterTasks('health')" class="filter-btn" data-filter="health">Health</button>
+            <button onclick="filterTasks('study')" class="filter-btn" data-filter="study">Study</button>
+          </div>
+          <!-- Task List -->
+          <div id="todo-list" class="space-y-2 max-h-[500px] overflow-y-auto custom-scroll">
+            <div class="empty-state">
+              <svg class="w-12 h-12 text-gray-700 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+              <p class="text-sm text-gray-500">No tasks yet. Add your first task!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Tracker Checklist -->
+        <div class="glass-card p-6">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <h3 class="text-lg font-bold">Daily Habits</h3>
+              <p class="text-[11px] text-gray-500 mt-0.5">Resets every 24 hours</p>
+            </div>
+            <button onclick="openHabitModal()" class="px-4 py-2 bg-gradient-to-r from-neon-green to-neon-cyan rounded-lg text-sm font-semibold hover:shadow-lg hover:shadow-neon-green/20 transition-all duration-300 active:scale-95">+ Add Habit</button>
+          </div>
+          <!-- Daily Timer -->
+          <div class="flex items-center gap-3 mb-4 p-3 bg-surface-3/50 rounded-xl">
+            <svg class="w-5 h-5 text-neon-amber flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div class="flex-1">
+              <div class="flex justify-between text-xs">
+                <span class="text-gray-400">Day resets in</span>
+                <span id="reset-timer" class="text-neon-amber font-bold tabular-nums">--:--:--</span>
+              </div>
+              <div class="w-full h-1 bg-surface-4 rounded-full mt-1.5 overflow-hidden"><div id="day-progress-bar" class="h-full bg-gradient-to-r from-neon-amber to-neon-red rounded-full transition-all duration-1000"></div></div>
+            </div>
+          </div>
+          <!-- Habit List -->
+          <div id="habit-list" class="space-y-2 max-h-[430px] overflow-y-auto custom-scroll">
+            <div class="empty-state">
+              <svg class="w-12 h-12 text-gray-700 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <p class="text-sm text-gray-500">No daily habits yet. Track your routines!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ HEALTH SECTION ═══════════════ -->
+    <section id="section-health" class="page-section hidden p-4 lg:p-8 space-y-6">
+      <!-- Health Input -->
+      <div class="glass-card p-6">
+        <h3 class="text-lg font-bold mb-5">Log Today's Health</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="text-xs text-gray-400 font-semibold uppercase tracking-wider block mb-2">Weight (kg)</label>
+            <input id="health-weight" type="number" step="0.1" min="0" placeholder="e.g. 72.5" class="input-field" />
+          </div>
+          <div>
+            <label class="text-xs text-gray-400 font-semibold uppercase tracking-wider block mb-2">Water Intake (glasses)</label>
+            <input id="health-water" type="number" min="0" max="30" placeholder="e.g. 8" class="input-field" />
+          </div>
+          <div>
+            <label class="text-xs text-gray-400 font-semibold uppercase tracking-wider block mb-2">Calories</label>
+            <input id="health-calories" type="number" min="0" placeholder="e.g. 2000" class="input-field" />
+          </div>
+        </div>
+        <button onclick="logHealthData()" class="mt-4 px-6 py-2.5 bg-gradient-to-r from-neon-green to-neon-cyan rounded-lg text-sm font-semibold hover:shadow-lg hover:shadow-neon-green/20 transition-all duration-300 active:scale-95">Save Entry</button>
+      </div>
+
+      <!-- Health Rings & Grade -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Weight Ring -->
+        <div class="glass-card p-6 text-center">
+          <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider mb-4">Weight Trend</p>
+          <div class="health-ring-container mx-auto">
+            <svg class="health-ring" viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="52" />
+              <circle id="weight-ring" class="ring-progress" cx="60" cy="60" r="52" stroke="#10b981" stroke-dasharray="326.73" stroke-dashoffset="326.73" />
+            </svg>
+            <div class="ring-label">
+              <span id="weight-value" class="text-2xl font-black">—</span>
+              <span class="text-[10px] text-gray-500 block">kg</span>
+            </div>
+          </div>
+          <p id="weight-grade" class="text-sm font-bold mt-3 grade-good">No Data</p>
+        </div>
+        <!-- Water Ring -->
+        <div class="glass-card p-6 text-center">
+          <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider mb-4">Hydration</p>
+          <div class="health-ring-container mx-auto">
+            <svg class="health-ring" viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="52" />
+              <circle id="water-ring" class="ring-progress" cx="60" cy="60" r="52" stroke="#00d4ff" stroke-dasharray="326.73" stroke-dashoffset="326.73" />
+            </svg>
+            <div class="ring-label">
+              <span id="water-value" class="text-2xl font-black">—</span>
+              <span class="text-[10px] text-gray-500 block">glasses</span>
+            </div>
+          </div>
+          <p id="water-grade" class="text-sm font-bold mt-3 grade-good">No Data</p>
+        </div>
+        <!-- Calories Ring -->
+        <div class="glass-card p-6 text-center">
+          <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider mb-4">Calorie Intake</p>
+          <div class="health-ring-container mx-auto">
+            <svg class="health-ring" viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="52" />
+              <circle id="calories-ring" class="ring-progress" cx="60" cy="60" r="52" stroke="#f59e0b" stroke-dasharray="326.73" stroke-dashoffset="326.73" />
+            </svg>
+            <div class="ring-label">
+              <span id="calories-value" class="text-2xl font-black">—</span>
+              <span class="text-[10px] text-gray-500 block">kcal</span>
+            </div>
+          </div>
+          <p id="calories-grade" class="text-sm font-bold mt-3 grade-good">No Data</p>
+        </div>
+      </div>
+
+      <!-- Health History -->
+      <div class="glass-card p-6">
+        <h3 class="text-lg font-bold mb-4">Health Log History</h3>
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left text-xs text-gray-500 uppercase tracking-wider border-b border-border">
+                <th class="pb-3 pr-4">Date</th>
+                <th class="pb-3 pr-4">Weight</th>
+                <th class="pb-3 pr-4">Water</th>
+                <th class="pb-3 pr-4">Calories</th>
+                <th class="pb-3 pr-4">Grade</th>
+                <th class="pb-3">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="health-history-body" class="divide-y divide-border/50">
+              <tr><td colspan="6" class="py-8 text-center text-gray-500 text-sm italic">No health data logged yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ STUDY SECTION ═══════════════ -->
+    <section id="section-study" class="page-section hidden p-4 lg:p-8 space-y-6">
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+        <!-- Pomodoro / Stopwatch Timer -->
+        <div class="xl:col-span-2 glass-card p-6">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg font-bold">Focus Timer</h3>
+            <div class="flex gap-2">
+              <button onclick="setTimerMode('pomodoro')" class="timer-mode-btn active" data-mode="pomodoro">Pomodoro</button>
+              <button onclick="setTimerMode('stopwatch')" class="timer-mode-btn" data-mode="stopwatch">Stopwatch</button>
+            </div>
+          </div>
+          <!-- Timer Display -->
+          <div class="flex flex-col items-center py-8">
+            <div class="timer-ring-container">
+              <svg class="timer-ring" viewBox="0 0 200 200">
+                <circle class="timer-ring-bg" cx="100" cy="100" r="90" />
+                <circle id="timer-progress-ring" class="timer-ring-progress" cx="100" cy="100" r="90" stroke-dasharray="565.49" stroke-dashoffset="0" />
+              </svg>
+              <div class="timer-display">
+                <span id="timer-display" class="text-5xl lg:text-6xl font-black tabular-nums text-white">25:00</span>
+                <span id="timer-label" class="text-xs text-gray-500 mt-1 font-semibold uppercase tracking-widest">Focus Session</span>
+              </div>
+            </div>
+            <!-- Pomodoro Settings -->
+            <div id="pomodoro-settings" class="flex items-center gap-3 mt-6 flex-wrap justify-center">
+              <div class="flex items-center gap-2 bg-surface-3 rounded-lg px-3 py-1.5">
+                <label class="text-xs text-gray-400">Focus</label>
+                <input id="pomo-focus" type="number" value="25" min="1" max="120" class="w-12 bg-transparent text-center text-sm font-bold text-white outline-none" />
+                <span class="text-xs text-gray-500">min</span>
+              </div>
+              <div class="flex items-center gap-2 bg-surface-3 rounded-lg px-3 py-1.5">
+                <label class="text-xs text-gray-400">Break</label>
+                <input id="pomo-break" type="number" value="5" min="1" max="30" class="w-12 bg-transparent text-center text-sm font-bold text-white outline-none" />
+                <span class="text-xs text-gray-500">min</span>
+              </div>
+              <div class="flex items-center gap-2 bg-surface-3 rounded-lg px-3 py-1.5">
+                <label class="text-xs text-gray-400">Sessions</label>
+                <input id="pomo-sessions" type="number" value="4" min="1" max="12" class="w-12 bg-transparent text-center text-sm font-bold text-white outline-none" />
+              </div>
+            </div>
+            <!-- Subject Input -->
+            <div class="mt-4 w-full max-w-sm">
+              <input id="study-subject" type="text" placeholder="What are you studying?" class="input-field text-center" />
+            </div>
+            <!-- Timer Controls -->
+            <div class="flex items-center gap-4 mt-6">
+              <button id="timer-start-btn" onclick="toggleTimer()" class="w-14 h-14 rounded-full bg-gradient-to-br from-neon-cyan to-neon-purple flex items-center justify-center hover:shadow-lg hover:shadow-neon-cyan/30 transition-all duration-300 active:scale-90">
+                <svg id="timer-play-icon" class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="timer-pause-icon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              </button>
+              <button onclick="resetTimer()" class="w-12 h-12 rounded-full bg-surface-3 border border-border flex items-center justify-center hover:bg-surface-4 transition active:scale-90">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              </button>
+            </div>
+            <!-- Session Counter -->
+            <div id="session-counter" class="flex items-center gap-2 mt-6">
+              <span class="text-xs text-gray-500 mr-1">Sessions:</span>
+            </div>
+          </div>
+          <!-- Study Sessions Log -->
+          <div class="mt-6 border-t border-border pt-4">
+            <h4 class="text-sm font-bold mb-3 text-gray-400">Today's Sessions</h4>
+            <div id="study-sessions-log" class="space-y-2 max-h-40 overflow-y-auto custom-scroll">
+              <p class="text-sm text-gray-600 italic">No sessions recorded today.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tips & Tricks -->
+        <div class="glass-card p-6">
+          <div class="flex items-center gap-2 mb-4">
+            <svg class="w-5 h-5 text-neon-amber" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            <h3 class="text-lg font-bold">Study Tips</h3>
+          </div>
+          <div id="study-tips" class="space-y-3">
+          </div>
+          <button onclick="refreshTips()" class="mt-4 w-full py-2.5 bg-surface-3 border border-border rounded-lg text-sm font-semibold hover:bg-surface-4 transition active:scale-[0.98]">
+            <span class="flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              New Tips
+            </span>
+          </button>
+          <!-- Study Stats -->
+          <div class="mt-6 pt-4 border-t border-border">
+            <h4 class="text-sm font-bold text-gray-400 mb-3">Weekly Summary</h4>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-gray-500">Total Sessions</span>
+                <span id="weekly-sessions" class="text-sm font-bold">0</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-gray-500">Total Focus Time</span>
+                <span id="weekly-focus-time" class="text-sm font-bold">0h 0m</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-gray-500">Avg Session</span>
+                <span id="avg-session" class="text-sm font-bold">0m</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-gray-500">Best Day</span>
+                <span id="best-study-day" class="text-sm font-bold">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ ALARMS SECTION ═══════════════ -->
+    <section id="section-alarms" class="page-section hidden p-4 lg:p-8 space-y-6">
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+        <!-- Set Alarm -->
+        <div class="glass-card p-6">
+          <h3 class="text-lg font-bold mb-5">Set Alarm</h3>
+          <div class="space-y-4">
+            <div>
+              <label class="text-xs text-gray-400 font-semibold uppercase tracking-wider block mb-2">Time</label>
+              <input id="alarm-time" type="time" class="input-field" />
+            </div>
+            <div>
+              <label class="text-xs text-gray-400 font-semibold uppercase tracking-wider block mb-2">Label</label>
+              <input id="alarm-label" type="text" placeholder="e.g. Morning Workout" class="input-field" />
+            </div>
+            <div>
+              <label class="text-xs text-gray-400 font-semibold uppercase tracking-wider block mb-2">Sound</label>
+              <select id="alarm-sound" class="input-field">
+                <option value="chime">Crystal Chime</option>
+                <option value="pulse">Neon Pulse</option>
+                <option value="radar">Digital Radar</option>
+                <option value="gentle">Gentle Wake</option>
+              </select>
+            </div>
+            <button onclick="addAlarm()" class="w-full py-2.5 bg-gradient-to-r from-neon-amber to-neon-red rounded-lg text-sm font-semibold hover:shadow-lg hover:shadow-neon-amber/20 transition-all duration-300 active:scale-95">Set Alarm</button>
+          </div>
+        </div>
+
+        <!-- Active Alarms -->
+        <div class="glass-card p-6">
+          <h3 class="text-lg font-bold mb-5">Active Alarms & Reminders</h3>
+          <div id="alarms-list" class="space-y-3 max-h-[400px] overflow-y-auto custom-scroll">
+            <div class="empty-state">
+              <svg class="w-12 h-12 text-gray-700 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+              <p class="text-sm text-gray-500">No alarms set. Create your first alarm!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task Reminders -->
+      <div class="glass-card p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold">Scheduled Task Reminders</h3>
+          <span class="text-xs text-gray-500">Auto-generated from tasks with scheduled times</span>
+        </div>
+        <div id="task-reminders-list" class="space-y-2 max-h-72 overflow-y-auto custom-scroll">
+          <p class="text-sm text-gray-500 italic">Add scheduled times to your tasks to see reminders here.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════ MOBILE BOTTOM NAV ═══════════════ -->
+  <nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-surface-2/90 backdrop-blur-xl border-t border-border z-50 safe-area-bottom">
+    <div class="flex items-center justify-around py-2">
+      <button onclick="navigateTo('dashboard')" class="mobile-nav-btn active" data-nav="dashboard">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        <span class="text-[10px] mt-0.5">Home</span>
+      </button>
+      <button onclick="navigateTo('tasks')" class="mobile-nav-btn" data-nav="tasks">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        <span class="text-[10px] mt-0.5">Tasks</span>
+      </button>
+      <button onclick="navigateTo('health')" class="mobile-nav-btn" data-nav="health">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        <span class="text-[10px] mt-0.5">Health</span>
+      </button>
+      <button onclick="navigateTo('study')" class="mobile-nav-btn" data-nav="study">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span class="text-[10px] mt-0.5">Study</span>
+      </button>
+      <button onclick="navigateTo('alarms')" class="mobile-nav-btn" data-nav="alarms">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+        <span class="text-[10px] mt-0.5">Alarms</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════ MODALS ═══════════════ -->
+  <!-- Add Task Modal -->
+  <div id="task-modal" class="modal-overlay hidden">
+    <div class="modal-container">
+      <div class="flex items-center justify-between mb-6">
+        <h3 id="task-modal-title" class="text-lg font-bold">New Task</h3>
+        <button onclick="closeTaskModal()" class="p-1.5 rounded-lg hover:bg-surface-3 transition"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label class="text-xs text-gray-400 font-semibold uppercase tracking-wider block mb-2">Task Name</label>
+          <input id="task-input-name" type="text" placeholder="What needs to be done?" class="input-field" />
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="text-xs text-gray-400 font-semibold uppercase tracking-wider block mb-2">Category</label>
+            <select id="task-input-category" class="input-field">
+              <option value="work">Work</option>
+              <option value="personal">Personal</option>
+              <option value="health">Health</option>
+              <option value="study">Study</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-gray-400 font-semibold uppercase tracking-wider block mb-2">Priority</label>
+            <select id="task-input-priority" class="input-field">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="text-xs text-gray-400 font-semibold uppercase tracking-wider block mb-2">Scheduled Time (optional)</label>
+          <input id="task-input-time" type="time" class="input-field" />
+        </div>
+        <input id="task-edit-id" type="hidden" value="" />
+        <button id="task-submit-btn" onclick="saveTask()" class="w-full py-2.5 bg-gradient-to-r from-neon-cyan to-neon-purple rounded-lg text-sm font-semibold hover:shadow-lg hover:shadow-neon-cyan/20 transition-all duration-300 active:scale-95">Add Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Habit Modal -->
+  <div id="habit-modal" class="modal-overlay hidden">
+    <div class="modal-container">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-lg font-bold">New Daily Habit</h3>
+        <button onclick="closeHabitModal()" class="p-1.5 rounded-lg hover:bg-surface-3 transition"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label class="text-xs text-gray-400 font-semibold uppercase tracking-wider block mb-2">Habit Name</label>
+          <input id="habit-input-name" type="text" placeholder="e.g. Drink 8 glasses of water" class="input-field" />
+        </div>
+        <div>
+          <label class="text-xs text-gray-400 font-semibold uppercase tracking-wider block mb-2">Icon</label>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="selectHabitIcon(this, '💧')" class="habit-icon-btn selected">💧</button>
+            <button onclick="selectHabitIcon(this, '🏋️')" class="habit-icon-btn">🏋️</button>
+            <button onclick="selectHabitIcon(this, '📖')" class="habit-icon-btn">📖</button>
+            <button onclick="selectHabitIcon(this, '🧘')" class="habit-icon-btn">🧘</button>
+            <button onclick="selectHabitIcon(this, '🚶')" class="habit-icon-btn">🚶</button>
+            <button onclick="selectHabitIcon(this, '💊')" class="habit-icon-btn">💊</button>
+            <button onclick="selectHabitIcon(this, '🥗')" class="habit-icon-btn">🥗</button>
+            <button onclick="selectHabitIcon(this, '😴')" class="habit-icon-btn">😴</button>
+            <button onclick="selectHabitIcon(this, '🎯')" class="habit-icon-btn">🎯</button>
+            <button onclick="selectHabitIcon(this, '✍️')" class="habit-icon-btn">✍️</button>
+          </div>
+        </div>
+        <button onclick="saveHabit()" class="w-full py-2.5 bg-gradient-to-r from-neon-green to-neon-cyan rounded-lg text-sm font-semibold hover:shadow-lg hover:shadow-neon-green/20 transition-all duration-300 active:scale-95">Add Habit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div id="profile-modal" class="modal-overlay hidden">
+    <div class="modal-container" style="max-width: 32rem;">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-lg font-bold">Edit Profile</h3>
+        <button onclick="closeProfileModal()" class="p-1.5 rounded-lg hover:bg-surface-3 transition"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+      </div>
+      <!-- Avatar Preview -->
+      <div class="flex flex-col items-center mb-6">
+        <div id="profile-avatar-preview" class="w-20 h-20 rounded-2xl bg-gradient-to-br from-neon-purple to-neon-pink flex items-center justify-center text-3xl font-black ring-4 ring-white/5 mb-3 transition-all duration-300">U</div>
+        <p class="text-xs text-gray-500">Choose an avatar style below</p>
+      </div>
+      <div class="space-y-4">
+        <!-- Name -->
+        <div>
+          <label class="text-xs text-gray-400 font-semibold uppercase tracking-wider block mb-2">Display Name</label>
+          <input id="profile-input-name" type="text" placeholder="Your name" class="input-field" maxlength="30" />
+        </div>
+        <!-- Bio -->
+        <div>
+          <label class="text-xs text-gray-400 font-semibold uppercase tracking-wider block mb-2">Bio / Motto</label>
+          <input id="profile-input-bio" type="text" placeholder="e.g. Consistency is key 🔑" class="input-field" maxlength="60" />
+        </div>
+        <!-- Avatar Color -->
+        <div>
+          <label class="text-xs text-gray-400 font-semibold uppercase tracking-wider block mb-2">Avatar Color</label>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="selectAvatarColor(this, 'from-neon-purple to-neon-pink')" class="avatar-color-btn selected" data-gradient="from-neon-purple to-neon-pink"><div class="w-full h-full rounded-lg bg-gradient-to-br from-neon-purple to-neon-pink"></div></button>
+            <button onclick="selectAvatarColor(this, 'from-neon-cyan to-neon-purple')" class="avatar-color-btn" data-gradient="from-neon-cyan to-neon-purple"><div class="w-full h-full rounded-lg bg-gradient-to-br from-neon-cyan to-neon-purple"></div></button>
+            <button onclick="selectAvatarColor(this, 'from-neon-green to-neon-cyan')" class="avatar-color-btn" data-gradient="from-neon-green to-neon-cyan"><div class="w-full h-full rounded-lg bg-gradient-to-br from-neon-green to-neon-cyan"></div></button>
+            <button onclick="selectAvatarColor(this, 'from-neon-amber to-neon-red')" class="avatar-color-btn" data-gradient="from-neon-amber to-neon-red"><div class="w-full h-full rounded-lg bg-gradient-to-br from-neon-amber to-neon-red"></div></button>
+            <button onclick="selectAvatarColor(this, 'from-rose-500 to-orange-400')" class="avatar-color-btn" data-gradient="from-rose-500 to-orange-400"><div class="w-full h-full rounded-lg bg-gradient-to-br from-rose-500 to-orange-400"></div></button>
+            <button onclick="selectAvatarColor(this, 'from-indigo-500 to-sky-400')" class="avatar-color-btn" data-gradient="from-indigo-500 to-sky-400"><div class="w-full h-full rounded-lg bg-gradient-to-br from-indigo-500 to-sky-400"></div></button>
+            <button onclick="selectAvatarColor(this, 'from-emerald-500 to-lime-400')" class="avatar-color-btn" data-gradient="from-emerald-500 to-lime-400"><div class="w-full h-full rounded-lg bg-gradient-to-br from-emerald-500 to-lime-400"></div></button>
+            <button onclick="selectAvatarColor(this, 'from-fuchsia-500 to-violet-600')" class="avatar-color-btn" data-gradient="from-fuchsia-500 to-violet-600"><div class="w-full h-full rounded-lg bg-gradient-to-br from-fuchsia-500 to-violet-600"></div></button>
+          </div>
+        </div>
+        <!-- Avatar Emoji -->
+        <div>
+          <label class="text-xs text-gray-400 font-semibold uppercase tracking-wider block mb-2">Avatar Icon (optional)</label>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="selectAvatarEmoji(this, '')" class="habit-icon-btn selected text-xs">ABC</button>
+            <button onclick="selectAvatarEmoji(this, '🚀')" class="habit-icon-btn">🚀</button>
+            <button onclick="selectAvatarEmoji(this, '⚡')" class="habit-icon-btn">⚡</button>
+            <button onclick="selectAvatarEmoji(this, '🎯')" class="habit-icon-btn">🎯</button>
+            <button onclick="selectAvatarEmoji(this, '🔥')" class="habit-icon-btn">🔥</button>
+            <button onclick="selectAvatarEmoji(this, '💎')" class="habit-icon-btn">💎</button>
+            <button onclick="selectAvatarEmoji(this, '🌟')" class="habit-icon-btn">🌟</button>
+            <button onclick="selectAvatarEmoji(this, '🦁')" class="habit-icon-btn">🦁</button>
+            <button onclick="selectAvatarEmoji(this, '🐺')" class="habit-icon-btn">🐺</button>
+            <button onclick="selectAvatarEmoji(this, '🧠')" class="habit-icon-btn">🧠</button>
+          </div>
+        </div>
+        <!-- Target Weight -->
+        <div>
+          <label class="text-xs text-gray-400 font-semibold uppercase tracking-wider block mb-2">Target Weight (kg) <span class="normal-case text-gray-600">— for health grading</span></label>
+          <input id="profile-input-weight" type="number" step="0.1" min="30" max="300" placeholder="e.g. 70" class="input-field" />
+        </div>
+        <!-- Save Button -->
+        <button onclick="saveProfile()" class="w-full py-2.5 bg-gradient-to-r from-neon-cyan to-neon-purple rounded-lg text-sm font-semibold hover:shadow-lg hover:shadow-neon-cyan/20 transition-all duration-300 active:scale-95">Save Profile</button>
+        <!-- Danger Zone -->
+        <div class="pt-3 border-t border-border">
+          <button onclick="resetAllData()" class="w-full py-2 bg-transparent border border-neon-red/30 text-neon-red rounded-lg text-xs font-semibold hover:bg-neon-red/10 transition-all duration-300">⚠ Reset All App Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alarm Firing Modal -->
+  <div id="alarm-fire-modal" class="modal-overlay hidden">
+    <div class="modal-container text-center alarm-firing">
+      <div class="alarm-icon-pulse mx-auto mb-6">
+        <svg class="w-16 h-16 text-neon-amber" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+      </div>
+      <h3 id="alarm-fire-title" class="text-2xl font-black mb-2">Alarm!</h3>
+      <p id="alarm-fire-label" class="text-gray-400 mb-6"></p>
+      <button onclick="dismissAlarm()" class="px-8 py-3 bg-gradient-to-r from-neon-amber to-neon-red rounded-xl text-sm font-bold hover:shadow-lg transition-all duration-300 active:scale-95">Dismiss</button>
+    </div>
+  </div>
+
+  <!-- Notification Panel -->
+  <div id="notification-panel" class="fixed top-16 right-4 w-80 bg-surface-2/95 backdrop-blur-xl border border-border rounded-2xl shadow-2xl z-50 hidden transform transition-all duration-300 origin-top-right scale-95 opacity-0">
+    <div class="p-4 border-b border-border flex items-center justify-between">
+      <h4 class="text-sm font-bold">Notifications</h4>
+      <button onclick="clearNotifications()" class="text-xs text-gray-500 hover:text-white transition">Clear All</button>
+    </div>
+    <div id="notification-list" class="max-h-80 overflow-y-auto custom-scroll p-2">
+      <p class="text-sm text-gray-500 p-4 text-center italic">No notifications</p>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-20 lg:bottom-6 right-4 z-[100] space-y-2"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
