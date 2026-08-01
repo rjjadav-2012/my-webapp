@@ -14,7 +14,8 @@ const KEYS = {
   STREAK: 'dp_streak',
   DAILY_HISTORY: 'dp_daily_history',
   NOTIFICATIONS: 'dp_notifications',
-  PROFILE: 'dp_profile'
+  PROFILE: 'dp_profile',
+  STACK_CACHE: 'dp_stack_cache'
 };
 
 function loadData(key, fallback = []) {
@@ -85,7 +86,7 @@ function navigateTo(page) {
   document.querySelectorAll(`[data-nav="${page}"]`).forEach(b => b.classList.add('active'));
 
   // Update page title
-  const titles = { dashboard: 'Dashboard', tasks: 'Tasks & Lists', health: 'Health Tracker', study: 'Study Hub', alarms: 'Alarms & Reminders' };
+  const titles = { dashboard: 'Dashboard', tasks: 'Tasks & Lists', health: 'Health Tracker', study: 'Study Hub', alarms: 'Alarms & Reminders', stack: 'Productivity Stack' };
   document.getElementById('page-title').textContent = titles[page] || 'Dashboard';
 
   // Close sidebar on mobile
@@ -97,6 +98,7 @@ function navigateTo(page) {
   if (page === 'health') { renderHealthRings(); renderHealthHistory(); }
   if (page === 'study') { refreshTips(); updateStudyStats(); }
   if (page === 'alarms') { renderAlarmsList(); renderTaskReminders(); }
+  if (page === 'stack') { renderStack(); }
 }
 
 function toggleSidebar() {
@@ -1518,6 +1520,147 @@ function saveProfile() {
   showToast('Profile updated!', 'success');
 }
 
+// ═══════════════════════════════════════════════════════
+// ── PRODUCTIVITY STACK & TIP JAR ──
+// ═══════════════════════════════════════════════════════
+let stackProducts = []; // Cached products from API
+let currentStackFilter = 'all';
+
+/**
+ * Fetch affiliate products from the API and render the grid.
+ * Falls back to localStorage cache if the API is unreachable.
+ */
+async function renderStack() {
+  const grid = document.getElementById('stack-grid');
+  if (!grid) return;
+
+  try {
+    const response = await fetch('/api/resources');
+    if (!response.ok) throw new Error('API unavailable');
+    const result = await response.json();
+    stackProducts = result.data || [];
+    // Cache for offline fallback
+    saveData(KEYS.STACK_CACHE, stackProducts);
+  } catch (err) {
+    console.warn('Stack API unavailable, using cached data:', err.message);
+    stackProducts = loadData(KEYS.STACK_CACHE);
+  }
+
+  renderStackGrid(stackProducts);
+}
+
+/**
+ * Render the product card grid from an array of product objects.
+ * Each card gets a staggered entrance animation delay.
+ */
+function renderStackGrid(products) {
+  const grid = document.getElementById('stack-grid');
+  if (!grid) return;
+
+  // Apply current filter
+  const filtered = currentStackFilter === 'all'
+    ? products
+    : products.filter(p => p.category === currentStackFilter);
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div class="col-span-full text-center py-16">
+        <svg class="w-12 h-12 text-gray-700 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+            d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+        </svg>
+        <p class="text-sm text-gray-500">No products in this category yet.</p>
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((product, index) => `
+    <div class="stack-card" style="animation-delay: ${index * 0.08}s">
+      <div class="stack-card-image">
+        <img src="${escapeHTML(product.image_url)}" alt="${escapeHTML(product.title)}"
+             onerror="this.style.display='none'; this.parentElement.innerHTML+='<div class=\'text-3xl\'>📦</div>'" />
+      </div>
+      <div class="stack-card-body">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="stack-badge ${product.category}">${escapeHTML(product.category)}</span>
+        </div>
+        <h4>${escapeHTML(product.title)}</h4>
+        <p>${escapeHTML(product.description)}</p>
+        <button class="stack-card-cta" onclick="trackClick('affiliate', '${product.id}', '${escapeHTML(product.link)}')">
+          View Product
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </button>
+        <div class="stack-click-count">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          ${product.click_count || 0} views
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/**
+ * Filter the stack grid by product category.
+ */
+function filterStack(category) {
+  currentStackFilter = category;
+
+  // Update filter button active states
+  document.querySelectorAll('[data-stack-filter]').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-stack-filter') === category);
+  });
+
+  renderStackGrid(stackProducts);
+}
+
+/**
+ * Track a click event (affiliate or tipjar) via the API,
+ * then redirect to the target URL in a new tab.
+ */
+async function trackClick(type, targetId, redirectUrl) {
+  // Fire tracking request (don't block the redirect)
+  try {
+    fetch('/api/track-click', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type, targetId })
+    }).catch(() => {}); // Silently fail — don't block the user
+  } catch (e) {
+    // Tracking failure should never block the user experience
+  }
+
+  // Small delay to let the tracking request start, then redirect
+  setTimeout(() => {
+    window.open(redirectUrl, '_blank', 'noopener,noreferrer');
+  }, 150);
+}
+
+/**
+ * Open the tip jar — track the click and redirect to payment page.
+ * Replace the URL below with your actual tip jar / Buy Me a Coffee link.
+ */
+function openTipJar() {
+  const TIP_JAR_URL = 'https://buymeacoffee.com/dailypulse'; // ← Replace with your real link
+  trackClick('tipjar', 'tipjar-main', TIP_JAR_URL);
+  showToast('☕ Thanks for the support!', 'success');
+}
+
+/**
+ * Escape HTML special characters to prevent XSS in dynamic content.
+ */
+function escapeHTML(str) {
+  if (!str) return '';
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
 function applyProfile() {
   const name = profile.name || 'User';
   const initials = getInitials(name);
@@ -1621,6 +1764,9 @@ function init() {
   renderTaskReminders();
   refreshDashboard();
   updateNotificationBadge();
+
+  // Pre-fetch stack products (cached for when user navigates there)
+  renderStack();
 
   // Set initial timer display
   updateTimerDisplay();
