@@ -1,0 +1,4 @@
+google.com, pub-5028491851277474, DIRECT, f08c47fec0942fa0
+# Replace pub-XXXXXXXXXXXXXXXX with your actual Google AdSense Publisher ID
+# This file is required by Google AdSense for ad serving authorization
+# Place this file at the root of your domain (e.g., https://yourdomain.com/ads.txt)

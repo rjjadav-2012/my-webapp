@@ -1,10 +1,10 @@
-/* ═══════════════════════════════════════════════════════════
-   DailyPulse — Application Engine
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   DailyPulse â€” Application Engine
    Complete logic for tasks, health, study, alarms, analytics
    All data persisted via LocalStorage
-   ═══════════════════════════════════════════════════════════ */
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
-// ── Data Store ──
+// â”€â”€ Data Store â”€â”€
 const KEYS = {
   TASKS: 'dp_tasks',
   HABITS: 'dp_habits',
@@ -26,7 +26,7 @@ function saveData(key, data) { localStorage.setItem(key, JSON.stringify(data)); 
 function genId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 function todayStr() { return new Date().toISOString().split('T')[0]; }
 
-// ── State ──
+// â”€â”€ State â”€â”€
 let tasks = loadData(KEYS.TASKS);
 let habits = loadData(KEYS.HABITS);
 let healthData = loadData(KEYS.HEALTH);
@@ -39,7 +39,7 @@ let dailyHistory = loadData(KEYS.DAILY_HISTORY);
 let currentFilter = 'all';
 let currentTimerMode = 'pomodoro';
 let analyticsPeriod = 'week';
-let selectedHabitIcon = '💧';
+let selectedHabitIcon = 'ðŸ’§';
 
 // Profile State
 let profile = loadData(KEYS.PROFILE, {
@@ -66,9 +66,9 @@ let stopwatchSeconds = 0;
 let activeAlarmSound = null;
 let alarmCheckInterval = null;
 
-// ═══════════════════════════════════════════════════
-// ── NAVIGATION ──
-// ═══════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// â”€â”€ NAVIGATION â”€â”€
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 function navigateTo(page) {
   document.querySelectorAll('.page-section').forEach(s => s.classList.add('hidden'));
   const section = document.getElementById(`section-${page}`);
@@ -116,9 +116,9 @@ function closeSidebar() {
   }
 }
 
-// ═══════════════════════════════════════════════════
-// ── LIVE CLOCK ──
-// ═══════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// â”€â”€ LIVE CLOCK â”€â”€
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 function updateClock() {
   const now = new Date();
   const h = String(now.getHours()).padStart(2, '0');
@@ -151,20 +151,20 @@ function updateResetTimer(now) {
   }
 }
 
-// ═══════════════════════════════════════════════════
-// ── TOAST NOTIFICATIONS ──
-// ═══════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// â”€â”€ TOAST NOTIFICATIONS â”€â”€
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 function showToast(message, type = 'info') {
   const container = document.getElementById('toast-container');
   const toast = document.createElement('div');
   toast.className = `toast ${type}`;
   const icons = {
-    success: '✓',
-    error: '✗',
-    info: 'ℹ',
-    warning: '⚠'
+    success: 'âœ“',
+    error: 'âœ—',
+    info: 'â„¹',
+    warning: 'âš '
   };
-  toast.innerHTML = `<span class="text-lg">${icons[type] || 'ℹ'}</span> ${message}`;
+  toast.innerHTML = `<span class="text-lg">${icons[type] || 'â„¹'}</span> ${message}`;
   container.appendChild(toast);
   setTimeout(() => {
     toast.style.animation = 'toastOut 0.3s ease forwards';
@@ -172,9 +172,9 @@ function showToast(message, type = 'info') {
   }, 3000);
 }
 
-// ═══════════════════════════════════════════════════
-// ── TASKS (TO-DO LIST) ──
-// ═══════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// â”€â”€ TASKS (TO-DO LIST) â”€â”€
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 function openTaskModal(editId = null) {
   const modal = document.getElementById('task-modal');
   modal.classList.remove('hidden');
@@ -293,7 +293,7 @@ function renderTodoList() {
       <span class="priority-dot ${t.priority}"></span>
       <div class="flex-1 min-w-0">
         <p class="task-name text-sm font-medium truncate">${escHtml(t.title)}</p>
-        ${t.scheduledTime ? `<p class="text-[10px] text-gray-500 mt-0.5">⏰ ${formatTime12(t.scheduledTime)}</p>` : ''}
+        ${t.scheduledTime ? `<p class="text-[10px] text-gray-500 mt-0.5">â° ${formatTime12(t.scheduledTime)}</p>` : ''}
       </div>
       <span class="category-badge ${t.category}">${t.category}</span>
       <div class="task-actions">
@@ -304,9 +304,9 @@ function renderTodoList() {
   `).join('');
 }
 
-// ═══════════════════════════════════════════════════
-// ── DAILY HABITS CHECKLIST ──
-// ═══════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// â”€â”€ DAILY HABITS CHECKLIST â”€â”€
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 function checkDailyReset() {
   const today = todayStr();
   habits.forEach(h => {
@@ -345,7 +345,7 @@ function saveDailySnapshot(date) {
 function openHabitModal() {
   document.getElementById('habit-modal').classList.remove('hidden');
   document.getElementById('habit-input-name').value = '';
-  selectedHabitIcon = '💧';
+  selectedHabitIcon = 'ðŸ’§';
   document.querySelectorAll('.habit-icon-btn').forEach(b => b.classList.remove('selected'));
   document.querySelector('.habit-icon-btn').classList.add('selected');
   document.getElementById('habit-input-name').focus();
@@ -451,9 +451,9 @@ function renderDashboardChecklist() {
   `).join('');
 }
 
-// ═══════════════════════════════════════════════════
-// ── HEALTH TRACKER ──
-// ═══════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// â”€â”€ HEALTH TRACKER â”€â”€
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 function logHealthData() {
   const weight = parseFloat(document.getElementById('health-weight').value);
   const water = parseInt(document.getElementById('health-water').value);
@@ -515,7 +515,7 @@ function calculateHealthScore(entry) {
   }
   if (entry.weight !== null) {
     factors++;
-    // Weight is neutral for scoring — presence is what counts
+    // Weight is neutral for scoring â€” presence is what counts
     score += 66;
   }
   return factors > 0 ? Math.round(score / factors) : 0;
@@ -553,14 +553,14 @@ function renderHealthRings() {
     // Calculate weight trend
     const prev = healthData.filter(h => h.weight !== null && h.date !== today).slice(-1)[0];
     const diff = prev ? (entry.weight - prev.weight).toFixed(1) : 0;
-    const trendText = prev ? (diff > 0 ? `↑ ${diff}kg` : diff < 0 ? `↓ ${Math.abs(diff)}kg` : 'Stable') : 'First Entry';
+    const trendText = prev ? (diff > 0 ? `â†‘ ${diff}kg` : diff < 0 ? `â†“ ${Math.abs(diff)}kg` : 'Stable') : 'First Entry';
     weightGrade.textContent = trendText;
     weightGrade.className = 'text-sm font-bold mt-3 ' + (diff > 0 ? 'grade-intermediate' : diff < 0 ? 'grade-good' : 'grade-good');
     const pct = Math.min(1, 0.7); // Show 70% ring for presence
     weightRing.style.strokeDashoffset = circumference * (1 - pct);
     weightRing.setAttribute('stroke', diff > 0 ? '#f59e0b' : '#10b981');
   } else {
-    weightValue.textContent = '—';
+    weightValue.textContent = 'â€”';
     weightGrade.textContent = 'No Data';
     weightGrade.className = 'text-sm font-bold mt-3 text-gray-500';
     weightRing.style.strokeDashoffset = circumference;
@@ -582,7 +582,7 @@ function renderHealthRings() {
     waterGrade.className = `text-sm font-bold mt-3 ${gradeClass}`;
     waterRing.setAttribute('stroke', color);
   } else {
-    waterValue.textContent = '—';
+    waterValue.textContent = 'â€”';
     waterGrade.textContent = 'No Data';
     waterGrade.className = 'text-sm font-bold mt-3 text-gray-500';
     waterRing.style.strokeDashoffset = circumference;
@@ -604,7 +604,7 @@ function renderHealthRings() {
     calGrade.className = `text-sm font-bold mt-3 ${gradeClass}`;
     calRing.setAttribute('stroke', color);
   } else {
-    calValue.textContent = '—';
+    calValue.textContent = 'â€”';
     calGrade.textContent = 'No Data';
     calGrade.className = 'text-sm font-bold mt-3 text-gray-500';
     calRing.style.strokeDashoffset = circumference;
@@ -627,9 +627,9 @@ function renderHealthHistory() {
     return `
       <tr class="hover:bg-surface-3/30 transition">
         <td class="py-3 pr-4 text-gray-300 font-medium">${formatDateShort(entry.date)}</td>
-        <td class="py-3 pr-4">${entry.weight !== null ? entry.weight + ' kg' : '—'}</td>
-        <td class="py-3 pr-4">${entry.water !== null ? entry.water + ' glasses' : '—'}</td>
-        <td class="py-3 pr-4">${entry.calories !== null ? entry.calories + ' kcal' : '—'}</td>
+        <td class="py-3 pr-4">${entry.weight !== null ? entry.weight + ' kg' : 'â€”'}</td>
+        <td class="py-3 pr-4">${entry.water !== null ? entry.water + ' glasses' : 'â€”'}</td>
+        <td class="py-3 pr-4">${entry.calories !== null ? entry.calories + ' kcal' : 'â€”'}</td>
         <td class="py-3 pr-4"><span class="${gradeClass} font-bold">${gradeLabel}</span></td>
         <td class="py-3"><button onclick="deleteHealthEntry('${entry.date}')" class="task-action-btn delete" style="opacity:1"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button></td>
       </tr>
@@ -646,9 +646,9 @@ function deleteHealthEntry(date) {
   showToast('Health entry deleted', 'info');
 }
 
-// ═══════════════════════════════════════════════════
-// ── STUDY TIMER ──
-// ═══════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// â”€â”€ STUDY TIMER â”€â”€
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 function setTimerMode(mode) {
   if (timerRunning) { showToast('Stop current timer first', 'warning'); return; }
   currentTimerMode = mode;
@@ -760,7 +760,7 @@ function onPomodoroComplete() {
 
     pomodoroMaxSessions = parseInt(document.getElementById('pomo-sessions').value);
     if (pomodoroSession >= pomodoroMaxSessions) {
-      showToast(`🎉 All ${pomodoroMaxSessions} sessions complete! Great work!`, 'success');
+      showToast(`ðŸŽ‰ All ${pomodoroMaxSessions} sessions complete! Great work!`, 'success');
       addNotification(`Completed ${pomodoroMaxSessions} Pomodoro sessions!`, 'success');
       pomodoroSession = 0;
       pomodoroPhase = 'focus';
@@ -863,7 +863,7 @@ function renderStudyLog() {
     const time = new Date(s.timestamp).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
     return `
       <div class="flex items-center gap-3 p-2.5 bg-surface-3/30 rounded-lg">
-        <div class="w-8 h-8 rounded-lg ${s.type === 'pomodoro' ? 'bg-neon-purple/10 text-neon-purple' : 'bg-neon-cyan/10 text-neon-cyan'} flex items-center justify-center text-xs font-bold">${s.type === 'pomodoro' ? '🍅' : '⏱️'}</div>
+        <div class="w-8 h-8 rounded-lg ${s.type === 'pomodoro' ? 'bg-neon-purple/10 text-neon-purple' : 'bg-neon-cyan/10 text-neon-cyan'} flex items-center justify-center text-xs font-bold">${s.type === 'pomodoro' ? 'ðŸ…' : 'â±ï¸'}</div>
         <div class="flex-1 min-w-0">
           <p class="text-sm font-medium truncate">${escHtml(s.subject)}</p>
           <p class="text-[10px] text-gray-500">${time}</p>
@@ -896,7 +896,7 @@ function updateStudyStats() {
   weeklySess.forEach(s => {
     dayMap[s.date] = (dayMap[s.date] || 0) + s.duration;
   });
-  let bestDay = '—';
+  let bestDay = 'â€”';
   let bestSec = 0;
   for (const [date, sec] of Object.entries(dayMap)) {
     if (sec > bestSec) { bestSec = sec; bestDay = formatDateShort(date); }
@@ -904,25 +904,25 @@ function updateStudyStats() {
   document.getElementById('best-study-day').textContent = bestDay;
 }
 
-// ═══════════════════════════════════════════════════
-// ── STUDY TIPS ──
-// ═══════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// â”€â”€ STUDY TIPS â”€â”€
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 const STUDY_TIPS = [
-  { title: 'Pomodoro Technique', tip: 'Work in focused 25-minute intervals with 5-minute breaks. After 4 cycles, take a 15-30 min break. This leverages your brain\'s natural attention rhythm.', color: '#ef4444', icon: '🍅' },
-  { title: 'Active Recall', tip: 'Close your notes and try to recall what you learned. This forces your brain to strengthen neural pathways, improving long-term retention by 50%.', color: '#7c3aed', icon: '🧠' },
-  { title: 'Spaced Repetition', tip: 'Review material at increasing intervals: 1 day, 3 days, 7 days, 14 days. This combats the forgetting curve and optimizes memory consolidation.', color: '#00d4ff', icon: '📊' },
-  { title: 'Environment Design', tip: 'Designate a specific place for studying. Your brain associates environments with activities, making it easier to enter a "flow state" in a consistent location.', color: '#10b981', icon: '🏠' },
-  { title: 'Two-Minute Rule', tip: 'If a task takes less than 2 minutes, do it immediately. This prevents small tasks from piling up and reduces cognitive load.', color: '#f59e0b', icon: '⚡' },
-  { title: 'Teach to Learn', tip: 'Explain concepts as if teaching someone else. The Feynman Technique reveals gaps in understanding and solidifies your knowledge.', color: '#ec4899', icon: '👨‍🏫' },
-  { title: 'Sleep & Memory', tip: 'Your brain consolidates memories during sleep. Studying before bed and getting 7-9 hours of sleep can boost retention by up to 40%.', color: '#8b5cf6', icon: '😴' },
-  { title: 'Interleaving Practice', tip: 'Mix different topics or problem types in a single session. This builds stronger neural connections compared to studying one topic in isolation.', color: '#06b6d4', icon: '🔄' },
-  { title: 'Time Blocking', tip: 'Schedule specific blocks of time for different subjects. This creates structure and reduces decision fatigue about what to study next.', color: '#14b8a6', icon: '📅' },
-  { title: 'Hydration & Focus', tip: 'Even mild dehydration (1-2%) can impair cognitive performance. Keep water nearby and drink regularly to maintain optimal brain function.', color: '#3b82f6', icon: '💧' },
-  { title: 'Digital Detox', tip: 'Put your phone in another room while studying. Research shows the mere presence of a smartphone reduces available cognitive capacity.', color: '#ef4444', icon: '📵' },
-  { title: 'Chunking Strategy', tip: 'Break complex information into smaller, manageable chunks (5-9 items). This aligns with working memory limits and makes learning more efficient.', color: '#f97316', icon: '🧩' },
-  { title: 'Exercise & Brain Power', tip: '20 minutes of moderate exercise before studying increases BDNF (brain-derived neurotrophic factor), enhancing learning capacity by up to 20%.', color: '#22c55e', icon: '🏃' },
-  { title: 'Music for Focus', tip: 'Ambient sounds or lo-fi music at ~50-70 dB can boost creative thinking. Avoid music with lyrics during complex reading or writing tasks.', color: '#a855f7', icon: '🎵' },
-  { title: 'Goal Setting (SMART)', tip: 'Set Specific, Measurable, Achievable, Relevant, and Time-bound goals for each study session. Vague goals like "study math" are 40% less effective.', color: '#0ea5e9', icon: '🎯' },
+  { title: 'Pomodoro Technique', tip: 'Work in focused 25-minute intervals with 5-minute breaks. After 4 cycles, take a 15-30 min break. This leverages your brain\'s natural attention rhythm.', color: '#ef4444', icon: 'ðŸ…' },
+  { title: 'Active Recall', tip: 'Close your notes and try to recall what you learned. This forces your brain to strengthen neural pathways, improving long-term retention by 50%.', color: '#7c3aed', icon: 'ðŸ§ ' },
+  { title: 'Spaced Repetition', tip: 'Review material at increasing intervals: 1 day, 3 days, 7 days, 14 days. This combats the forgetting curve and optimizes memory consolidation.', color: '#00d4ff', icon: 'ðŸ“Š' },
+  { title: 'Environment Design', tip: 'Designate a specific place for studying. Your brain associates environments with activities, making it easier to enter a "flow state" in a consistent location.', color: '#10b981', icon: 'ðŸ ' },
+  { title: 'Two-Minute Rule', tip: 'If a task takes less than 2 minutes, do it immediately. This prevents small tasks from piling up and reduces cognitive load.', color: '#f59e0b', icon: 'âš¡' },
+  { title: 'Teach to Learn', tip: 'Explain concepts as if teaching someone else. The Feynman Technique reveals gaps in understanding and solidifies your knowledge.', color: '#ec4899', icon: 'ðŸ‘¨â€ðŸ«' },
+  { title: 'Sleep & Memory', tip: 'Your brain consolidates memories during sleep. Studying before bed and getting 7-9 hours of sleep can boost retention by up to 40%.', color: '#8b5cf6', icon: 'ðŸ˜´' },
+  { title: 'Interleaving Practice', tip: 'Mix different topics or problem types in a single session. This builds stronger neural connections compared to studying one topic in isolation.', color: '#06b6d4', icon: 'ðŸ”„' },
+  { title: 'Time Blocking', tip: 'Schedule specific blocks of time for different subjects. This creates structure and reduces decision fatigue about what to study next.', color: '#14b8a6', icon: 'ðŸ“…' },
+  { title: 'Hydration & Focus', tip: 'Even mild dehydration (1-2%) can impair cognitive performance. Keep water nearby and drink regularly to maintain optimal brain function.', color: '#3b82f6', icon: 'ðŸ’§' },
+  { title: 'Digital Detox', tip: 'Put your phone in another room while studying. Research shows the mere presence of a smartphone reduces available cognitive capacity.', color: '#ef4444', icon: 'ðŸ“µ' },
+  { title: 'Chunking Strategy', tip: 'Break complex information into smaller, manageable chunks (5-9 items). This aligns with working memory limits and makes learning more efficient.', color: '#f97316', icon: 'ðŸ§©' },
+  { title: 'Exercise & Brain Power', tip: '20 minutes of moderate exercise before studying increases BDNF (brain-derived neurotrophic factor), enhancing learning capacity by up to 20%.', color: '#22c55e', icon: 'ðŸƒ' },
+  { title: 'Music for Focus', tip: 'Ambient sounds or lo-fi music at ~50-70 dB can boost creative thinking. Avoid music with lyrics during complex reading or writing tasks.', color: '#a855f7', icon: 'ðŸŽµ' },
+  { title: 'Goal Setting (SMART)', tip: 'Set Specific, Measurable, Achievable, Relevant, and Time-bound goals for each study session. Vague goals like "study math" are 40% less effective.', color: '#0ea5e9', icon: 'ðŸŽ¯' },
 ];
 
 function refreshTips() {
@@ -942,9 +942,9 @@ function refreshTips() {
   `).join('');
 }
 
-// ═══════════════════════════════════════════════════
-// ── ALARMS & REMINDERS ──
-// ═══════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// â”€â”€ ALARMS & REMINDERS â”€â”€
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 function addAlarm() {
   const time = document.getElementById('alarm-time').value;
   const label = document.getElementById('alarm-label').value.trim();
@@ -1028,8 +1028,8 @@ function checkAlarms() {
   tasks.forEach(t => {
     if (t.scheduledTime === currentTime && !t.completed && !t._reminded) {
       t._reminded = true;
-      addNotification(`⏰ Reminder: ${t.title}`, 'warning');
-      showToast(`⏰ Time for: ${t.title}`, 'warning');
+      addNotification(`â° Reminder: ${t.title}`, 'warning');
+      showToast(`â° Time for: ${t.title}`, 'warning');
       playSound('chime');
     }
   });
@@ -1042,7 +1042,7 @@ function fireAlarm(alarm) {
   document.getElementById('alarm-fire-title').textContent = formatTime12(alarm.time);
   document.getElementById('alarm-fire-label').textContent = alarm.label;
   document.getElementById('alarm-fire-modal').classList.remove('hidden');
-  addNotification(`🔔 Alarm: ${alarm.label} (${formatTime12(alarm.time)})`, 'warning');
+  addNotification(`ðŸ”” Alarm: ${alarm.label} (${formatTime12(alarm.time)})`, 'warning');
 }
 
 function dismissAlarm() {
@@ -1067,7 +1067,7 @@ function renderTaskReminders() {
     return `
       <div class="reminder-item ${isPast ? 'fired' : ''}">
         <div class="w-10 h-10 rounded-xl ${isPast ? 'bg-gray-800' : 'bg-neon-amber/10'} flex items-center justify-center flex-shrink-0">
-          <span class="text-sm">${isPast ? '✓' : '⏰'}</span>
+          <span class="text-sm">${isPast ? 'âœ“' : 'â°'}</span>
         </div>
         <div class="flex-1 min-w-0">
           <p class="text-sm font-medium ${t.completed ? 'line-through text-gray-500' : ''} truncate">${escHtml(t.title)}</p>
@@ -1079,9 +1079,9 @@ function renderTaskReminders() {
   }).join('');
 }
 
-// ═══════════════════════════════════════════════════
-// ── AUDIO (Web Audio API) ──
-// ═══════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// â”€â”€ AUDIO (Web Audio API) â”€â”€
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 let audioCtx = null;
 let activeOscillators = [];
 
@@ -1177,9 +1177,9 @@ function stopSound() {
   activeOscillators = [];
 }
 
-// ═══════════════════════════════════════════════════
-// ── NOTIFICATIONS ──
-// ═══════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// â”€â”€ NOTIFICATIONS â”€â”€
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 function addNotification(message, type = 'info') {
   notifications.unshift({
     id: genId(),
@@ -1252,9 +1252,9 @@ function clearNotifications() {
   renderNotifications();
 }
 
-// ═══════════════════════════════════════════════════
-// ── DASHBOARD & ANALYTICS ──
-// ═══════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// â”€â”€ DASHBOARD & ANALYTICS â”€â”€
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 function refreshDashboard() {
   // Tasks completed today
   const todayTasks = tasks.filter(t => t.completed);
@@ -1280,7 +1280,7 @@ function refreshDashboard() {
     healthBadge.style.color = getGradeColor(healthScore);
     healthBadge.style.background = getGradeColor(healthScore) + '1a';
   } else {
-    healthEl.textContent = '—';
+    healthEl.textContent = 'â€”';
     healthEl.className = 'text-3xl font-black tabular-nums text-gray-500';
   }
 
@@ -1398,16 +1398,16 @@ function updateThenVsNow() {
 
 function getGrowthText(then, now) {
   if (then === 0 && now === 0) return 'No data yet';
-  if (then === 0) return `↑ New activity!`;
+  if (then === 0) return `â†‘ New activity!`;
   const pct = Math.round(((now - then) / then) * 100);
-  if (pct > 0) return `↑ ${pct}% growth`;
-  if (pct < 0) return `↓ ${Math.abs(pct)}% decline`;
-  return '→ Steady';
+  if (pct > 0) return `â†‘ ${pct}% growth`;
+  if (pct < 0) return `â†“ ${Math.abs(pct)}% decline`;
+  return 'â†’ Steady';
 }
 
-// ═══════════════════════════════════════════════════
-// ── UTILITY FUNCTIONS ──
-// ═══════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// â”€â”€ UTILITY FUNCTIONS â”€â”€
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 function escHtml(str) {
   const div = document.createElement('div');
   div.textContent = str;
@@ -1423,7 +1423,7 @@ function formatTime12(time24) {
 }
 
 function formatDateShort(dateStr) {
-  if (!dateStr) return '—';
+  if (!dateStr) return 'â€”';
   const d = new Date(dateStr + 'T00:00:00');
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
@@ -1439,9 +1439,9 @@ function getTimeAgo(timestamp) {
   return `${days}d ago`;
 }
 
-// ═══════════════════════════════════════════════════
-// ── PROFILE MANAGEMENT ──
-// ═══════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// â”€â”€ PROFILE MANAGEMENT â”€â”€
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 function openProfileModal() {
   document.getElementById('profile-modal').classList.remove('hidden');
   document.getElementById('profile-input-name').value = profile.name;
@@ -1520,38 +1520,256 @@ function saveProfile() {
   showToast('Profile updated!', 'success');
 }
 
-// ═══════════════════════════════════════════════════════
-// ── PRODUCTIVITY STACK & TIP JAR ──
-// ═══════════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// â”€â”€ PRODUCTIVITY STACK & TIP JAR â”€â”€
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 let stackProducts = []; // Cached products from API
 let currentStackFilter = 'all';
+let featuredProduct = null; // Cached featured product
 
 /**
- * Fetch affiliate products from the API and render the grid.
- * Falls back to localStorage cache if the API is unreachable.
+ * Render the stack grid with static affiliate products.
  */
-async function renderStack() {
+function renderStack() {
   const grid = document.getElementById('stack-grid');
   if (!grid) return;
 
-  try {
-    const response = await fetch('/api/resources');
-    if (!response.ok) throw new Error('API unavailable');
-    const result = await response.json();
-    stackProducts = result.data || [];
-    // Cache for offline fallback
-    saveData(KEYS.STACK_CACHE, stackProducts);
-  } catch (err) {
-    console.warn('Stack API unavailable, using cached data:', err.message);
-    stackProducts = loadData(KEYS.STACK_CACHE);
+  if (stackProducts.length === 0) {
+    stackProducts = [
+      // -- Apps --
+      {
+        id: 1,
+        title: 'Notion',
+        description: 'All-in-one workspace for notes, docs, wikis, and project management. The ultimate productivity command center.',
+        image_url: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Notion_app_logo.png',
+        link: 'https://www.notion.so/',
+        category: 'app',
+        badge: "Editor's Pick",
+        rating: 4.8,
+        price: 'Free / $10/mo',
+        why_we_love: 'Replaces 5+ tools with one beautiful workspace',
+        cta_text: 'Try Free ->',
+        is_featured: 1
+      },
+      {
+        id: 2,
+        title: 'Obsidian',
+        description: 'A powerful knowledge base that works on local Markdown files. Build your second brain with bidirectional linking.',
+        image_url: 'https://obsidian.md/images/obsidian-logo-gradient.svg',
+        link: 'https://obsidian.md/',
+        category: 'app',
+        badge: 'Most Popular',
+        rating: 4.9,
+        price: 'Free',
+        why_we_love: 'Your notes, your data - forever local and private',
+        cta_text: 'Download Free ->'
+      },
+      {
+        id: 3,
+        title: 'Todoist',
+        description: 'The to-do list trusted by 30M+ people. Organize work and life with smart scheduling and natural language input.',
+        image_url: 'https://upload.wikimedia.org/wikipedia/commons/2/2b/Todoist_logo.png',
+        link: 'https://todoist.com/',
+        category: 'app',
+        rating: 4.7,
+        price: 'Free / $5/mo',
+        why_we_love: 'Natural language input makes adding tasks a breeze',
+        cta_text: 'Start Free ->'
+      },
+      // -- Tools --
+      {
+        id: 4,
+        title: 'Focus Bear',
+        description: 'Block distractions and build habits with science-backed focus sessions. Designed for ADHD-friendly productivity.',
+        image_url: 'https://www.focusbear.io/wp-content/uploads/2023/06/cropped-Focus-Bear-Logo-1.png',
+        link: 'https://www.focusbear.io/',
+        category: 'tool',
+        rating: 4.5,
+        price: '$5/mo',
+        why_we_love: 'ADHD-friendly design actually works for everyone',
+        cta_text: 'Try It ->'
+      },
+      {
+        id: 5,
+        title: 'Toggl Track',
+        description: 'Simple and intuitive time tracking for teams and freelancers. Understand where your time really goes.',
+        image_url: 'https://toggl.com/blog/wp-content/uploads/2024/02/toggl-track-icon.png',
+        link: 'https://toggl.com/track/',
+        category: 'tool',
+        rating: 4.6,
+        price: 'Free / $9/mo',
+        why_we_love: 'One-click tracking reveals your real time habits',
+        cta_text: 'Track Free ->'
+      },
+      {
+        id: 6,
+        title: 'RescueTime',
+        description: 'Automatic time-tracking that gives you a true picture of your digital life. Block distractions and set goals.',
+        image_url: 'https://www.rescuetime.com/assets/favicon/apple-touch-icon.png',
+        link: 'https://www.rescuetime.com/',
+        category: 'tool',
+        badge: 'Staff Pick',
+        rating: 4.4,
+        price: 'Free / $12/mo',
+        why_we_love: 'Runs silently in background - zero effort time insights',
+        cta_text: 'Get Started ->'
+      },
+      // -- Wellness --
+      {
+        id: 7,
+        title: 'Headspace',
+        description: 'Meditation and mindfulness made simple. Reduce stress and improve focus with guided sessions and sleep sounds.',
+        image_url: 'https://upload.wikimedia.org/wikipedia/commons/4/4a/Headspace_logo.svg',
+        link: 'https://www.headspace.com/',
+        category: 'wellness',
+        rating: 4.8,
+        price: '$13/mo',
+        why_we_love: 'Even 5 minutes daily transforms your focus quality',
+        cta_text: 'Start Free Trial ->'
+      },
+      {
+        id: 8,
+        title: 'Calm',
+        description: 'Sleep better, reduce stress, and live mindfully. Features sleep stories narrated by celebrities and masterclasses.',
+        image_url: 'https://www.calm.com/favicon.ico',
+        link: 'https://www.calm.com/',
+        category: 'wellness',
+        rating: 4.7,
+        price: '$15/mo',
+        why_we_love: 'Sleep stories are game-changing for rest quality',
+        cta_text: 'Try Calm ->'
+      },
+      // -- Hardware / Gear --
+      {
+        id: 9,
+        title: 'Logitech MX Keys',
+        description: 'Premium wireless keyboard with smart backlighting, multi-device flow, and perfect stroke keys for all-day comfort.',
+        image_url: 'https://resource.logitechg.com/w_386,ar_1.0,c_limit,f_auto,q_auto,dpr_2.0/d_transparent.gif/content/dam/gaming/en/non-702702702702702702702702702702702702/mx-keys-702702702702702702702702702702702702702702702.png',
+        link: 'https://www.logitech.com/en-us/products/keyboards/mx-keys-s.html',
+        category: 'hardware',
+        badge: 'Top Rated',
+        rating: 4.8,
+        price: '$109',
+        why_we_love: "The backlit keys and multi-device switching are chef's kiss",
+        cta_text: 'Check Price ->'
+      },
+      {
+        id: 10,
+        title: 'Sony WH-1000XM5',
+        description: 'Industry-leading noise cancellation headphones. 30-hour battery, speak-to-chat, and multipoint connection.',
+        image_url: 'https://www.sony.com/image/5d02da5d-ced8-4e48-b1c9-8d0f85ee70c8',
+        link: 'https://www.sony.com/en/headphones/wh-1000xm5/',
+        category: 'hardware',
+        rating: 4.9,
+        price: '$348',
+        why_we_love: 'Total silence on demand - the ultimate focus accessory',
+        cta_text: 'Check Price ->'
+      },
+      // -- Books --
+      {
+        id: 11,
+        title: 'Atomic Habits',
+        description: "James Clear's groundbreaking guide to building good habits and breaking bad ones. Tiny changes, remarkable results.",
+        image_url: 'https://images-na.ssl-images-amazon.com/images/I/81bGKUa1e0L.jpg',
+        link: 'https://www.amazon.com/Atomic-Habits-Proven-Build-Break/dp/0735211299',
+        category: 'books',
+        badge: '#1 Bestseller',
+        rating: 4.9,
+        price: '$11.98',
+        why_we_love: 'The 1% improvement principle that changed millions of lives',
+        cta_text: 'Get on Amazon ->',
+        is_featured: 0
+      },
+      {
+        id: 12,
+        title: 'Deep Work',
+        description: "Cal Newport's rules for focused success. Learn to focus without distraction on a cognitively demanding task.",
+        image_url: 'https://images-na.ssl-images-amazon.com/images/I/51vmivI5KvL.jpg',
+        link: 'https://www.amazon.com/Deep-Work-Focused-Success-Distracted/dp/1455586692',
+        category: 'books',
+        rating: 4.7,
+        price: '$12.49',
+        why_we_love: "Pairs perfectly with DailyPulse's Pomodoro timer",
+        cta_text: 'Get on Amazon ->'
+      },
+      {
+        id: 13,
+        title: 'The 5 AM Club',
+        description: "Robin Sharma's life-changing morning routine. Own your morning, elevate your life with the 20/20/20 formula.",
+        image_url: 'https://images-na.ssl-images-amazon.com/images/I/71sBF+MAOAL.jpg',
+        link: 'https://www.amazon.com/AM-Club-Morning-Elevate-Life/dp/1443456624',
+        category: 'books',
+        rating: 4.5,
+        price: '$14.99',
+        why_we_love: "Use with DailyPulse's alarms for the ultimate morning routine",
+        cta_text: 'Get on Amazon ->'
+      },
+      // -- Courses --
+      {
+        id: 14,
+        title: 'Learning How to Learn',
+        description: "The world's most popular online course by Dr. Barbara Oakley. Master the most effective learning techniques used by experts.",
+        image_url: 'https://d3njjcbhbojbd.cloudfront.net/api/utilities/v1/imageproxy/https://coursera-course-photos.s3.amazonaws.com/08/33f720502a11e59e72391aa537f5c9/Learning-How-to-Learn-Logo-with-title.png',
+        link: 'https://www.coursera.org/learn/learning-how-to-learn',
+        category: 'courses',
+        badge: 'Free Course',
+        rating: 4.8,
+        price: 'Free',
+        why_we_love: '4M+ students - pairs brilliantly with Study Hub timers',
+        cta_text: 'Enroll Free ->'
+      },
+      {
+        id: 15,
+        title: 'The Science of Well-Being',
+        description: "Yale's most popular course on happiness, now free on Coursera. Learn what psychology says about living a fulfilling life.",
+        image_url: 'https://d3njjcbhbojbd.cloudfront.net/api/utilities/v1/imageproxy/https://coursera-course-photos.s3.amazonaws.com/7f/cf5430cfac11e8bd0c3335b4490c1f/wellbeing.png',
+        link: 'https://www.coursera.org/learn/the-science-of-well-being',
+        category: 'courses',
+        rating: 4.9,
+        price: 'Free',
+        why_we_love: 'Science-backed habits for genuine happiness and health',
+        cta_text: 'Enroll Free ->'
+      }
+    ];
   }
 
   renderStackGrid(stackProducts);
 }
 
 /**
+ * Generate star rating HTML from a numeric rating.
+ */
+function getStarHTML(rating) {
+  if (!rating) return '';
+  const full = Math.floor(rating);
+  const half = rating % 1 >= 0.5 ? 1 : 0;
+  const empty = 5 - full - half;
+  let stars = 'â˜…'.repeat(full);
+  if (half) stars += 'Â½';
+  stars += 'â˜†'.repeat(empty);
+  return `<span class="stack-rating"><span class="stars">${stars}</span><span class="rating-num">${rating}</span></span>`;
+}
+
+/**
+ * Get the CSS class for a badge ribbon.
+ */
+function getBadgeClass(badge) {
+  if (!badge) return '';
+  const map = {
+    "Editor's Pick": 'editors-pick',
+    'Most Popular': 'most-popular',
+    'Top Rated': 'top-rated',
+    'Staff Pick': 'staff-pick',
+    '#1 Bestseller': 'bestseller',
+    'Free Course': 'free-course'
+  };
+  return map[badge] || 'editors-pick';
+}
+
+/**
  * Render the product card grid from an array of product objects.
  * Each card gets a staggered entrance animation delay.
+ * First featured product becomes a hero card.
  */
 function renderStackGrid(products) {
   const grid = document.getElementById('stack-grid');
@@ -1575,20 +1793,39 @@ function renderStackGrid(products) {
     return;
   }
 
-  grid.innerHTML = filtered.map((product, index) => `
-    <div class="stack-card" style="animation-delay: ${index * 0.08}s">
+  grid.innerHTML = filtered.map((product, index) => {
+    const isHero = index === 0 && currentStackFilter === 'all' && product.is_featured;
+    const heroClass = isHero ? ' hero' : '';
+    const ribbonHTML = product.badge
+      ? `<div class="stack-ribbon ${getBadgeClass(product.badge)}">${escapeHTML(product.badge)}</div>`
+      : '';
+    const ratingHTML = getStarHTML(product.rating);
+    const priceHTML = product.price
+      ? `<span class="stack-price${product.price === 'Free' ? ' free' : ''}">${escapeHTML(product.price)}</span>`
+      : '';
+    const whyHTML = product.why_we_love
+      ? `<div class="stack-why-we-love">${escapeHTML(product.why_we_love)}</div>`
+      : '';
+    const ctaText = product.cta_text || 'View Product';
+
+    return `
+    <div class="stack-card${heroClass}" style="animation-delay: ${index * 0.08}s">
+      ${ribbonHTML}
       <div class="stack-card-image">
         <img src="${escapeHTML(product.image_url)}" alt="${escapeHTML(product.title)}"
-             onerror="this.style.display='none'; this.parentElement.innerHTML+='<div class=\'text-3xl\'>📦</div>'" />
+             onerror="this.style.display='none'; this.parentElement.innerHTML+='<div class=\\'text-3xl\\'>ðŸ“¦</div>'" />
       </div>
       <div class="stack-card-body">
-        <div class="flex items-center gap-2 mb-2">
+        <div class="flex items-center gap-2 mb-2 flex-wrap">
           <span class="stack-badge ${product.category}">${escapeHTML(product.category)}</span>
+          ${ratingHTML}
+          ${priceHTML}
         </div>
         <h4>${escapeHTML(product.title)}</h4>
         <p>${escapeHTML(product.description)}</p>
+        ${whyHTML}
         <button class="stack-card-cta" onclick="trackClick('affiliate', '${product.id}', '${escapeHTML(product.link)}')">
-          View Product
+          ${escapeHTML(ctaText)}
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
           </svg>
@@ -1602,7 +1839,8 @@ function renderStackGrid(products) {
         </div>
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 }
 
 /**
@@ -1620,35 +1858,148 @@ function filterStack(category) {
 }
 
 /**
- * Track a click event (affiliate or tipjar) via the API,
- * then redirect to the target URL in a new tab.
+ * Track a click event (affiliate or tipjar) and redirect to the target URL.
+ * In the static version, we skip server-side tracking.
  */
-async function trackClick(type, targetId, redirectUrl) {
-  // Fire tracking request (don't block the redirect)
-  try {
-    fetch('/api/track-click', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type, targetId })
-    }).catch(() => {}); // Silently fail — don't block the user
-  } catch (e) {
-    // Tracking failure should never block the user experience
-  }
-
-  // Small delay to let the tracking request start, then redirect
-  setTimeout(() => {
+function trackClick(type, targetId, redirectUrl, tier) {
+  if (redirectUrl) {
     window.open(redirectUrl, '_blank', 'noopener,noreferrer');
-  }, 150);
+  }
 }
 
 /**
- * Open the tip jar — track the click and redirect to payment page.
- * Replace the URL below with your actual tip jar / Buy Me a Coffee link.
+ * Open the tip jar â€” track the click and redirect to payment page.
+ * Now supports tiers: 'coffee' ($3), 'pizza' ($5), 'rocket' ($10).
+ * Replace the URLs below with your actual payment links.
  */
-function openTipJar() {
-  const TIP_JAR_URL = 'https://buymeacoffee.com/dailypulse'; // ← Replace with your real link
-  trackClick('tipjar', 'tipjar-main', TIP_JAR_URL);
-  showToast('☕ Thanks for the support!', 'success');
+function openTipJar(tier = 'coffee') {
+  const TIP_URLS = {
+    coffee: 'https://buymeacoffee.com/dailypulse',  // â† Replace with your real $3 link
+    pizza: 'https://buymeacoffee.com/dailypulse',    // â† Replace with your real $5 link
+    rocket: 'https://buymeacoffee.com/dailypulse'    // â† Replace with your real $10 link
+  };
+
+  const url = TIP_URLS[tier] || TIP_URLS.coffee;
+  trackClick('tipjar', `tipjar-${tier}`, url, tier);
+
+  // Show celebration
+  showConfetti();
+  const messages = {
+    coffee: 'â˜• Thanks for the coffee! You\'re awesome!',
+    pizza: 'ðŸ• Pizza-level support! You rock!',
+    rocket: 'ðŸš€ Rocket fuel! You\'re incredible!'
+  };
+  showToast(messages[tier] || messages.coffee, 'success');
+}
+
+/**
+ * Show confetti celebration animation.
+ */
+function showConfetti() {
+  const container = document.createElement('div');
+  container.className = 'confetti-container';
+  document.body.appendChild(container);
+
+  const colors = ['#f59e0b', '#ef4444', '#7c3aed', '#00d4ff', '#10b981', '#ec4899'];
+  for (let i = 0; i < 40; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = Math.random() * 0.8 + 's';
+    piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+    piece.style.width = (6 + Math.random() * 8) + 'px';
+    piece.style.height = (6 + Math.random() * 8) + 'px';
+    container.appendChild(piece);
+  }
+
+  setTimeout(() => container.remove(), 4000);
+}
+
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// â”€â”€ FLOATING TIP JAR â”€â”€
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+let floatingTipTimer = null;
+
+function initFloatingTipJar() {
+  // Don't show if already dismissed this session
+  if (sessionStorage.getItem('dp_float_tip_dismissed')) return;
+  // Don't show if Pro user (they're already supporters)
+  if (typeof PRO !== 'undefined' && PRO.isPro()) return;
+
+  // Show after 5 minutes of usage
+  floatingTipTimer = setTimeout(() => {
+    const el = document.getElementById('floating-tip-jar');
+    if (el) el.style.display = '';
+  }, 5 * 60 * 1000);
+}
+
+function dismissFloatingTip() {
+  const el = document.getElementById('floating-tip-jar');
+  if (el) el.style.display = 'none';
+  sessionStorage.setItem('dp_float_tip_dismissed', '1');
+  if (floatingTipTimer) clearTimeout(floatingTipTimer);
+}
+
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// â”€â”€ FEATURED PRODUCT (Dashboard Widget) â”€â”€
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+
+function loadFeaturedProduct() {
+  if (stackProducts.length > 0) {
+    featuredProduct = stackProducts.find(p => p.is_featured === 1) || stackProducts[0];
+    if (featuredProduct) renderFeaturedWidget();
+  }
+}
+
+function renderFeaturedWidget() {
+  if (!featuredProduct) return;
+  const container = document.getElementById('featured-product-container');
+  const widget = document.getElementById('featured-product-widget');
+  if (!container || !widget) return;
+
+  // Don't show if Pro (ad-free)
+  if (typeof PRO !== 'undefined' && PRO.isPro()) return;
+
+  widget.innerHTML = `
+    <div class="featured-product-img">
+      <img src="${escapeHTML(featuredProduct.image_url)}" alt="${escapeHTML(featuredProduct.title)}"
+           onerror="this.parentElement.innerHTML='<span class=\\'text-xl\\'>ðŸ“¦</span>'" />
+    </div>
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2 mb-0.5">
+        <p class="text-sm font-bold truncate">${escapeHTML(featuredProduct.title)}</p>
+        ${featuredProduct.badge ? `<span class="stack-badge ${featuredProduct.category}" style="font-size:0.5rem">${escapeHTML(featuredProduct.badge)}</span>` : ''}
+      </div>
+      <p class="text-xs text-gray-500 truncate">${escapeHTML(featuredProduct.why_we_love || featuredProduct.description)}</p>
+      ${featuredProduct.price ? `<span class="stack-price mt-1" style="font-size:0.6rem">${escapeHTML(featuredProduct.price)}</span>` : ''}
+    </div>
+    <svg class="w-5 h-5 text-gray-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+    </svg>
+  `;
+
+  container.style.display = '';
+}
+
+function handleFeaturedClick() {
+  if (featuredProduct) {
+    trackClick('affiliate', featuredProduct.id, featuredProduct.link);
+  }
+}
+
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// â”€â”€ SUPPORTER STATS â”€â”€
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+
+function loadSupporterStats() {
+  const total = 142; // Static placeholder for supporters
+  if (total > 0) {
+    const countEl = document.getElementById('supporter-count');
+    const totalEl = document.getElementById('supporter-total');
+    if (countEl) countEl.style.display = '';
+    if (totalEl) totalEl.textContent = total;
+  }
 }
 
 /**
@@ -1661,40 +2012,117 @@ function escapeHTML(str) {
   return div.innerHTML;
 }
 
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// â”€â”€ PROFILE â”€â”€
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+
+function openProfileModal() {
+  document.getElementById('profile-input-name').value = profile.name || '';
+  document.getElementById('profile-input-bio').value = profile.bio || '';
+  const weightInput = document.getElementById('profile-input-weight');
+  if (weightInput && profile.targetWeight) weightInput.value = profile.targetWeight;
+
+  // Set selected avatar gradient
+  selectedAvatarGradient = profile.avatarGradient;
+  selectedAvatarEmoji = profile.avatarEmoji;
+
+  document.querySelectorAll('.avatar-color-btn').forEach(btn => {
+    btn.classList.toggle('selected', btn.getAttribute('data-gradient') === selectedAvatarGradient);
+  });
+
+  updateProfilePreview();
+  document.getElementById('profile-modal').classList.remove('hidden');
+
+  // Update Pro status display
+  if (typeof PRO !== 'undefined') {
+    PRO.applyProStatus();
+  }
+}
+
+function closeProfileModal() {
+  document.getElementById('profile-modal').classList.add('hidden');
+}
+
+function selectAvatarColor(btn, gradient) {
+  selectedAvatarGradient = gradient;
+  document.querySelectorAll('.avatar-color-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  updateProfilePreview();
+}
+
+function selectAvatarEmoji(btn, emoji) {
+  selectedAvatarEmoji = emoji;
+  document.querySelectorAll('#profile-modal .habit-icon-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  updateProfilePreview();
+}
+
+function updateProfilePreview() {
+  const preview = document.getElementById('profile-avatar-preview');
+  if (!preview) return;
+  const nameVal = document.getElementById('profile-input-name')?.value || '';
+  preview.className = `w-20 h-20 rounded-2xl bg-gradient-to-br ${selectedAvatarGradient} flex items-center justify-center text-3xl font-black ring-4 ring-white/5 mb-3 transition-all duration-300`;
+  preview.textContent = selectedAvatarEmoji || getInitials(nameVal);
+}
+
 function applyProfile() {
-  const name = profile.name || 'User';
-  const initials = getInitials(name);
-  const avatarContent = profile.avatarEmoji || initials;
+  const initials = profile.avatarEmoji || getInitials(profile.name);
   const gradient = profile.avatarGradient || 'from-neon-purple to-neon-pink';
-  
-  // Update all avatar instances
-  const avatarIds = ['sidebar-avatar', 'header-avatar', 'dash-avatar'];
-  avatarIds.forEach(id => {
+
+  // Update all avatar displays
+  ['sidebar-avatar', 'header-avatar', 'dash-avatar'].forEach(id => {
     const el = document.getElementById(id);
     if (el) {
-      // Preserve size/shape classes but update gradient
-      const sizeClasses = id === 'dash-avatar'
-        ? 'w-14 h-14 rounded-2xl text-xl ring-2 ring-white/5 flex-shrink-0'
-        : id === 'sidebar-avatar'
-          ? 'w-9 h-9 rounded-full text-sm ring-2 ring-transparent group-hover:ring-neon-purple/40 transition-all'
-          : 'w-8 h-8 rounded-full text-xs ring-2 ring-transparent group-hover:ring-neon-purple/40 transition-all';
-      el.className = `${sizeClasses} bg-gradient-to-br ${gradient} flex items-center justify-center font-bold`;
-      el.textContent = avatarContent;
+      // Preserve the pro-crown span if it exists
+      const crown = el.querySelector('.pro-crown');
+      if (id === 'sidebar-avatar') {
+        el.className = `relative w-9 h-9 rounded-full bg-gradient-to-br ${gradient} flex items-center justify-center text-sm font-bold ring-2 ring-transparent group-hover:ring-neon-purple/40 transition-all`;
+        el.innerHTML = initials;
+        if (crown) el.appendChild(crown);
+        else {
+          const newCrown = document.createElement('span');
+          newCrown.className = 'pro-crown';
+          newCrown.textContent = 'ðŸ‘‘';
+          el.appendChild(newCrown);
+        }
+      } else if (id === 'header-avatar') {
+        el.className = `w-8 h-8 rounded-full bg-gradient-to-br ${gradient} flex items-center justify-center text-xs font-bold ring-2 ring-transparent group-hover:ring-neon-purple/40 transition-all`;
+        el.textContent = initials;
+      } else {
+        el.className = `w-14 h-14 rounded-2xl bg-gradient-to-br ${gradient} flex items-center justify-center text-xl font-black ring-2 ring-white/5 flex-shrink-0`;
+        el.textContent = initials;
+      }
     }
   });
-  
-  // Update name displays
-  const sidebarName = document.getElementById('sidebar-profile-name');
-  if (sidebarName) sidebarName.textContent = name;
-  
-  const sidebarStatus = document.getElementById('sidebar-profile-status');
-  if (sidebarStatus) sidebarStatus.textContent = profile.bio || 'Tap to edit profile';
-  
-  const headerName = document.getElementById('header-profile-name');
-  if (headerName) headerName.textContent = name;
-  
-  // Update dashboard greeting
+
+  // Name & bio
+  const nameEls = ['sidebar-profile-name', 'header-profile-name'];
+  nameEls.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = profile.name || 'User';
+  });
+
+  const statusEl = document.getElementById('sidebar-profile-status');
+  if (statusEl) statusEl.textContent = profile.bio || 'Tap to edit profile';
+
   updateGreeting();
+}
+
+function saveProfile() {
+  profile.name = document.getElementById('profile-input-name').value.trim();
+  profile.bio = document.getElementById('profile-input-bio').value.trim();
+  profile.avatarGradient = selectedAvatarGradient;
+  profile.avatarEmoji = selectedAvatarEmoji;
+  const weightInput = document.getElementById('profile-input-weight');
+  if (weightInput && weightInput.value) {
+    profile.targetWeight = parseFloat(weightInput.value);
+  }
+  saveData(KEYS.PROFILE, profile);
+  applyProfile();
+  closeProfileModal();
+  // Re-render health rings with updated target weight
+  renderHealthRings();
+  showToast('Profile updated!', 'success');
 }
 
 function updateGreeting() {
@@ -1721,8 +2149,9 @@ function getInitials(name) {
 }
 
 function resetAllData() {
-  if (!confirm('⚠️ This will permanently delete ALL your data (tasks, habits, health logs, study sessions, alarms, and profile). Continue?')) return;
+  if (!confirm('âš ï¸ This will permanently delete ALL your data (tasks, habits, health logs, study sessions, alarms, and profile). Continue?')) return;
   Object.values(KEYS).forEach(key => localStorage.removeItem(key));
+  localStorage.removeItem('dp_pro');
   location.reload();
 }
 
@@ -1734,9 +2163,9 @@ function setupProfileListeners() {
   }
 }
 
-// ═══════════════════════════════════════════════════
-// ── INITIALIZATION ──
-// ═══════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// â”€â”€ INITIALIZATION â”€â”€
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 function init() {
   // Check for daily habit reset
   checkDailyReset();
@@ -1768,6 +2197,12 @@ function init() {
   // Pre-fetch stack products (cached for when user navigates there)
   renderStack();
 
+  // Load featured product for dashboard
+  loadFeaturedProduct();
+
+  // Load supporter stats for social proof
+  loadSupporterStats();
+
   // Set initial timer display
   updateTimerDisplay();
   updateTimerRing();
@@ -1776,10 +2211,18 @@ function init() {
   applyProfile();
   setupProfileListeners();
 
+  // Apply Pro status (show/hide ads, badges, etc.)
+  if (typeof PRO !== 'undefined') {
+    PRO.applyProStatus();
+  }
+
+  // Initialize floating tip jar (delayed)
+  initFloatingTipJar();
+
   // Navigate to dashboard
   navigateTo('dashboard');
 
-  console.log('%c🚀 DailyPulse loaded successfully!', 'color: #00d4ff; font-size: 14px; font-weight: bold;');
+  console.log('%cðŸš€ DailyPulse loaded successfully!', 'color: #00d4ff; font-size: 14px; font-weight: bold;');
 }
 
 // Close notification panel when clicking outside
@@ -1800,6 +2243,7 @@ document.addEventListener('keydown', (e) => {
     closeHabitModal();
     closeProfileModal();
     dismissAlarm();
+    if (typeof PRO !== 'undefined') PRO.closeProModal();
   }
 });
 
@@ -1811,6 +2255,7 @@ document.querySelectorAll('.modal-overlay').forEach(overlay => {
       closeHabitModal();
       closeProfileModal();
       dismissAlarm();
+      if (typeof PRO !== 'undefined') PRO.closeProModal();
     }
   });
 });
@@ -1833,3 +2278,4 @@ document.addEventListener('DOMContentLoaded', () => {
   init();
   scheduleMidnightSnapshot();
 });
+

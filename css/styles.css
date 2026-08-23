@@ -835,3 +835,560 @@ select.input-field option { background: #111118; color: #f0f0f5; }
     border-radius: 0.75rem;
   }
 }
+
+/* ── Ad Fallback (self-promo when AdSense doesn't fill) ── */
+.ad-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.04), rgba(124, 58, 237, 0.04));
+  border-radius: 0.75rem;
+  text-align: center;
+}
+.ad-fallback-text {
+  font-size: 0.8125rem;
+  color: #6b7280;
+}
+.ad-fallback-cta {
+  padding: 0.375rem 1rem;
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 0.5rem;
+  color: #00d4ff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.ad-fallback-cta:hover {
+  background: rgba(0, 212, 255, 0.2);
+  border-color: rgba(0, 212, 255, 0.4);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PRO Subscription — Badges, Modal, Locked Overlays
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Pro Badge (inline) ── */
+.pro-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.5625rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(234, 179, 8, 0.1));
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  animation: proBadgePulse 3s ease-in-out infinite;
+  vertical-align: middle;
+  margin-left: 0.375rem;
+  cursor: pointer;
+}
+@keyframes proBadgePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+  50% { box-shadow: 0 0 8px 2px rgba(245, 158, 11, 0.15); }
+}
+
+/* ── Pro Crown (avatar overlay) ── */
+.pro-crown {
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  font-size: 0.75rem;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5));
+  display: none;
+}
+
+/* ── Upgrade to Pro Button (sidebar) ── */
+.pro-upgrade-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.625rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(234, 179, 8, 0.08));
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  color: #f59e0b;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.pro-upgrade-btn:hover {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(234, 179, 8, 0.15));
+  border-color: rgba(245, 158, 11, 0.4);
+  box-shadow: 0 4px 20px rgba(245, 158, 11, 0.15);
+  transform: translateY(-1px);
+}
+.pro-active-btn {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(16, 185, 129, 0.08)) !important;
+  border-color: rgba(16, 185, 129, 0.25) !important;
+  color: #10b981 !important;
+}
+
+/* ── Pro Modal ── */
+.pro-modal-container {
+  background: linear-gradient(145deg, #111118, #1a1a28);
+  border: 1px solid #2a2a3e;
+  border-radius: 1.25rem;
+  padding: 2rem;
+  width: 100%;
+  max-width: 32rem;
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+.pro-modal-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg, transparent, rgba(245, 158, 11, 0.03), transparent, rgba(124, 58, 237, 0.03), transparent);
+  animation: proModalShine 8s linear infinite;
+  pointer-events: none;
+}
+@keyframes proModalShine {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ── Pro Feature List ── */
+.pro-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: rgba(10, 10, 15, 0.4);
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+.pro-feature-item.highlighted {
+  border-color: rgba(245, 158, 11, 0.3);
+  background: rgba(245, 158, 11, 0.05);
+}
+.pro-feature-icon {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  background: rgba(245, 158, 11, 0.1);
+  flex-shrink: 0;
+}
+
+/* ── Locked Feature Overlay ── */
+.feature-locked {
+  position: relative;
+  pointer-events: none;
+  opacity: 0.5;
+  filter: blur(1px);
+}
+.feature-locked::after {
+  content: '🔒 PRO';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 15, 0.6);
+  backdrop-filter: blur(4px);
+  border-radius: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #f59e0b;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Tip Jar — Tiered Support & Floating CTA
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Tiered Tip Buttons ── */
+.tip-tier-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  flex: 1;
+  min-width: 100px;
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+}
+.tip-tier-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.tip-tier-btn:hover {
+  transform: translateY(-3px);
+}
+.tip-tier-btn:hover::before {
+  opacity: 1;
+}
+.tip-tier-btn:active {
+  transform: scale(0.95);
+}
+
+.tip-tier-btn.coffee {
+  border-color: rgba(245, 158, 11, 0.3);
+  color: #f59e0b;
+}
+.tip-tier-btn.coffee::before {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), transparent);
+}
+.tip-tier-btn.coffee:hover {
+  border-color: rgba(245, 158, 11, 0.6);
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.2);
+}
+
+.tip-tier-btn.pizza {
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+}
+.tip-tier-btn.pizza::before {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.08), transparent);
+}
+.tip-tier-btn.pizza:hover {
+  border-color: rgba(239, 68, 68, 0.6);
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.2);
+}
+
+.tip-tier-btn.rocket {
+  border-color: rgba(124, 58, 237, 0.3);
+  color: #7c3aed;
+}
+.tip-tier-btn.rocket::before {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.08), transparent);
+}
+.tip-tier-btn.rocket:hover {
+  border-color: rgba(124, 58, 237, 0.6);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.2);
+}
+
+.tip-tier-emoji {
+  font-size: 1.75rem;
+}
+.tip-tier-price {
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+.tip-tier-label {
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+
+/* ── Floating Tip Jar Button ── */
+.floating-tip-jar {
+  position: fixed;
+  bottom: 5.5rem;
+  right: 1.25rem;
+  z-index: 90;
+  animation: floatTipIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (min-width: 1024px) {
+  .floating-tip-jar {
+    bottom: 2rem;
+    right: 2rem;
+  }
+}
+.floating-tip-jar button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  color: white;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(245, 158, 11, 0.35);
+  transition: all 0.3s;
+}
+.floating-tip-jar button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 40px rgba(245, 158, 11, 0.45);
+}
+.floating-tip-jar .dismiss-float {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #1a1a28;
+  border: 1px solid #2a2a3e;
+  color: #6b7280;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 0;
+}
+.floating-tip-jar .dismiss-float:hover {
+  color: #fff;
+  background: #ef4444;
+  border-color: #ef4444;
+}
+@keyframes floatTipIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.8); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Celebration Confetti ── */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  top: -10px;
+  animation: confettiFall 3s ease-in forwards;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ── Supporter Count Badge ── */
+.supporter-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  color: #10b981;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Enhanced Stack Cards — Hero, Ratings, Ribbons, Prices
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Hero Card (Top Pick) ── */
+.stack-card.hero {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  border-color: rgba(245, 158, 11, 0.25);
+}
+.stack-card.hero .stack-card-image {
+  aspect-ratio: 1 / 1;
+  border-radius: 1rem 0 0 1rem;
+}
+.stack-card.hero .stack-card-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.stack-card.hero .stack-card-body h4 {
+  font-size: 1.25rem;
+}
+@media (max-width: 640px) {
+  .stack-card.hero {
+    grid-template-columns: 1fr;
+  }
+  .stack-card.hero .stack-card-image {
+    aspect-ratio: 16 / 10;
+    border-radius: 1rem 1rem 0 0;
+  }
+}
+
+/* ── Badge Ribbon ── */
+.stack-ribbon {
+  position: absolute;
+  top: 0.75rem;
+  left: -0.25rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.5rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 0 0.375rem 0.375rem 0;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+.stack-ribbon.editors-pick {
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+  color: #fff;
+}
+.stack-ribbon.most-popular {
+  background: linear-gradient(135deg, #7c3aed, #6366f1);
+  color: #fff;
+}
+.stack-ribbon.top-rated {
+  background: linear-gradient(135deg, #10b981, #06b6d4);
+  color: #fff;
+}
+.stack-ribbon.staff-pick {
+  background: linear-gradient(135deg, #ec4899, #f43f5e);
+  color: #fff;
+}
+.stack-ribbon.bestseller {
+  background: linear-gradient(135deg, #f59e0b, #eab308);
+  color: #1a1a28;
+}
+.stack-ribbon.free-course {
+  background: linear-gradient(135deg, #10b981, #34d399);
+  color: #1a1a28;
+}
+
+/* ── Star Ratings ── */
+.stack-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+}
+.stack-rating .stars {
+  color: #f59e0b;
+  letter-spacing: -1px;
+}
+.stack-rating .rating-num {
+  color: #9ca3af;
+  font-weight: 600;
+  font-size: 0.6875rem;
+}
+
+/* ── Price Tag ── */
+.stack-price {
+  display: inline-flex;
+  padding: 0.1875rem 0.625rem;
+  border-radius: 0.375rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.15);
+}
+.stack-price.free {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+}
+
+/* ── "Why We Love It" ── */
+.stack-why-we-love {
+  font-size: 0.6875rem;
+  color: #9ca3af;
+  font-style: italic;
+  padding: 0.5rem 0;
+  border-top: 1px solid rgba(42, 42, 62, 0.5);
+  margin-top: 0.75rem;
+}
+.stack-why-we-love::before {
+  content: '❤️ ';
+}
+
+/* ── Books & Courses Category Badges ── */
+.stack-badge.books {
+  background: rgba(236, 72, 153, 0.1);
+  color: #ec4899;
+}
+.stack-badge.courses {
+  background: rgba(99, 102, 241, 0.1);
+  color: #818cf8;
+}
+
+/* ── Featured Product (Dashboard Widget) ── */
+.featured-product-widget {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(10, 10, 15, 0.4);
+  border: 1px solid rgba(245, 158, 11, 0.15);
+  border-radius: 0.75rem;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.featured-product-widget:hover {
+  border-color: rgba(245, 158, 11, 0.3);
+  background: rgba(245, 158, 11, 0.03);
+}
+.featured-product-img {
+  width: 48px;
+  height: 48px;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #0d0d14, #161624);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.featured-product-img img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+/* ── Shake Animation (for invalid code) ── */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+  20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+.shake {
+  animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* ── Data Export Buttons ── */
+.export-btn-group {
+  display: flex;
+  gap: 0.5rem;
+}
+.export-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #2a2a3e;
+  background: rgba(26, 26, 40, 0.5);
+  color: #6b7280;
+  transition: all 0.2s;
+}
+.export-btn:hover {
+  background: rgba(42, 42, 62, 0.8);
+  color: #d1d5db;
+  border-color: #3a3a55;
+}
+
